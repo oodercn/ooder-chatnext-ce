@@ -1,0 +1,388 @@
+{
+  "tool": "ce-sync-gate",
+  "branch": "ce/5.1",
+  "head": "5ae6762bcce0f43d9e0eaaf3e0ca78eb32b0a9ed",
+  "baseRef": "1e23636d79f8c6c408be047f72a5b67d5159c2f6",
+  "baseCommit": "1e23636d79f8c6c408be047f72a5b67d5159c2f6",
+  "strict": false,
+  "scanRoot": ".agent-dev/ce-mirror",
+  "counts": {
+    "FAIL": 0,
+    "WARN": 1,
+    "PASS": 43
+  },
+  "findings": [
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/README.md",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/docs",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/agent-sdk-core",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/agent-sdk-spring-boot-starter",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/agent-sdk-cli",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/agent-sdk-cli-starter",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/agent-sdk-mcp",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/llm-sdk",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/skill-spi",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/context-spi",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/skills-framework",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: scene-spi",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: scene-bpm-contract",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-sc-sdk",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-domain-spi",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: workflow/ooder-domain-workflow",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: vfs-core",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: shared/chatnext-shared",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: scene-engine/src/main/java/net/ooder/scene/driver/tiny",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: scene-adapter-workflow",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-pro/src/main/resources/static/shared/chatnext-base",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-common/ooder-annotation",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-sc-sdk/ooder-sc-spi",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-sc-sdk/ooder-sc-client",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-sc-sdk/ooder-sc-spring-boot-starter",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-sc-sdk/ooder-sc-testkit",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: pom.xml",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: agent-sdk/pom.xml",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: workflow/pom.xml",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ooder-sc-sdk/pom.xml",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ce/pom.xml",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ce/vfs/vfs-ce-fs",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "白名单路径存在: ce/vfs/vfs-standalone",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "W",
+      "msg": "分支隔离通过（改动 123 文件，均在 ce/**、_tools/ce-* 或允许的 CE 文档内）",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "G4",
+      "msg": "无 net.ooder.scene.engine / net.ooder.a2ui import",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "G5",
+      "msg": "无非 import 痕迹",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "G1",
+      "msg": "业务硬词零命中（扫描源=.agent-dev/ce-mirror）",
+      "evidence": null
+    },
+    {
+      "level": "WARN",
+      "gate": "G1",
+      "msg": "业务软词（客户）命中 58 处，需人工确认是否业务语义",
+      "evidence": [
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/agent-sdk/docs/manuals/NEXUS_ROLE_SPECIFICATION.md",
+          "line": 154,
+          "text": "| NEX-LO-001 | 用户主动登录 | 有账号 | 输入凭证登录 | 获取用户信息和域策略 | 凭证→认证服务→令牌+策略 | 用户观测登录状态 | 用户、认证服务 |"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/agent-sdk/docs/manuals/NEXUS_ROLE_SPECIFICATION.md",
+          "line": 155,
+          "text": "| NEX-LO-002 | 自动登录 | 配置保存凭证 | 启动时自动登录 | 自动获取令牌和策略 | 配置→认证服务→令牌+策略 | 用户观测自动登录 | 用户 |"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/agent-sdk/docs/manuals/NEXUS_ROLE_SPECIFICATION.md",
+          "line": 166,
+          "text": "│   ├── 用户凭证 → 认证服务 → 用户令牌"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/agent-sdk/docs/manuals/NEXUS_ROLE_SPECIFICATION.md",
+          "line": 195,
+          "text": "| 用户 | 操作者 | 提供凭证、确认配置 |"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/agent-sdk/docs/manuals/NEXUS_ROLE_SPECIFICATION.md",
+          "line": 196,
+          "text": "| 认证服务 | 服务提供者 | 验证凭证、颁发令牌 |"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/chatnext-min/src/App.js",
+          "line": 3024,
+          "text": "'往来', '挂账', '凭证', '对账'];"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/chatnext-min/src/core/Copy.js",
+          "line": 51,
+          "text": "//   原先这里内联了财务业务执行体名（业务数据日报/税务雷达/业务单据直付/业财对账/往来管家/凭证执行体）"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/chatnext-min/src/plugins/finance/ConfigPanel.js",
+          "line": 63,
+          "text": "'dt.app-key': { title: '钉钉 appKey', why: '企业内部应用凭证（新版 v1.0 鉴权 + legacy token 共用）。', how: '钉钉开发者后台 → 应用凭证与基础信息 → Client ID。',"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/chatnext-min/src/plugins/finance/ConfigPanel.js",
+          "line": 65,
+          "text": "'dt.app-secret': { title: '钉钉 appSecret', why: '企业内部应用密钥（与 appKey 配对鉴权）。', how: '钉钉开发者后台 → 应用凭证与基础信息 → Client Secret；敏感凭据，保存后不回显。',"
+        },
+        {
+          "level": "WARN",
+          "word": "凭证",
+          "file": ".agent-dev/ce-mirror/chatnext-min/src/plugins/finance/ConfigPanel.js",
+          "line": 693,
+          "text": "{ id: 'voucher-fill', label: '凭证引擎', desc: '凭证导入模板（按公司/帐套）', dir: 'templates/voucher-fill' },"
+        }
+      ]
+    },
+    {
+      "level": "PASS",
+      "gate": "G2",
+      "msg": "SPI/契约声明行相对 main 无删除",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "G3",
+      "msg": "白名单内无文件相对 main 删除",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "V",
+      "msg": "版本一致（5.1.0，扫描源=.agent-dev/ce-mirror）",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "C",
+      "msg": "发布坐标隔离通过（CE=5.1.0-ce，内部无同号模块）",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "D",
+      "msg": "CE 交付件齐全",
+      "evidence": null
+    },
+    {
+      "level": "PASS",
+      "gate": "P",
+      "msg": "发布闭包完整：20 个构件 @ 5.1.0-ce",
+      "evidence": null
+    }
+  ],
+  "knownGaps": [
+    {
+      "id": "VFS-CLOSURE",
+      "severity": "scaffold-ready",
+      "detail": "vfs-core 平台依赖闭包不可镜像；CE 仓已落 ce/vfs/vfs-ce-fs（只依赖 scene-spi:5.0.0 + slf4j-api:2.0.17），dependency:tree 实测仅两项，put/get/getAll/remove/clear 冒烟 6/6 PASS。但八步第 5 步运行时（真实 CE 部署）未执行，发布仍阻断。"
+    },
+    {
+      "id": "VERSION-DRIFT",
+      "severity": "resolved-in-mirror",
+      "detail": "内部根 POM=5.0.0 / README=3.0.1 / QUICK_START=2.3 均不改；镜像侧文档按 version-rules.json 统一为 5.1.0，POM 版本由 ce-mirror-build.mjs 统一为 5.1.0-ce（父版本、项目版本、net.ooder 依赖版本），门禁 V/P 在镜像模式判定、内部模式仅告警。"
+    },
+    {
+      "id": "PUBLISH-CLOSURE",
+      "severity": "resolved-in-mirror",
+      "detail": "Tier A 20 个构件 + 5 个父 POM 统一 5.1.0-ce；镜像聚合工程 25 模块 `mvn -o -B -f .agent-dev/ce-mirror/pom.xml -DskipTests package` BUILD SUCCESS，`test` 234/234；闭包门禁 P PASS（unresolved=0）。解阻路径：scene-bpm-contract 仅依赖 ooder-annotation（net.ooder.common 的 JDSException/CommonYesNoEnum/CommandEventEnums 已在该模块）；agent-sdk 父 POM 移除 ooder-workflow、llm-sdk 与 agent-sdk-core 显式依赖最小契约；context-spi 为纯 Java 自包含，starter/cli/cli-starter 仅依赖 Tier A 构件；VFS 直连适配包 net.ooder.sdk.service.storage.vfs（3 类，唯一消费方为闭源 scene-engine）按 excludeSources 不进 CE 构件。Tier B 仅剩 vfs-core 与 scene-adapter-workflow，见 ce/manifest/publish-closure.json。"
+    },
+    {
+      "id": "COORD-COLLISION",
+      "severity": "resolved-by-policy",
+      "detail": "CE 发布坐标改为 5.1.0-ce（功能版本仍 5.1.0），避开内部 agent-sdk-mcp=5.1.0-SNAPSHOT；规则见 ce/manifest/release-coordinates.json，门禁 C 实测 PASS，并告警内部同功能版本 SNAPSHOT。"
+    },
+    {
+      "id": "BIZ-LEAK",
+      "severity": "resolved-in-mirror",
+      "detail": "内部源码硬命中 86 处；CE 镜像构建时按 ce/patches/biz-leak/scrub-rules.json 做文案脱敏（W1-W4 共 96 次替换，L1 补 Apache-2.0），镜像门禁 FAIL=0（ce/reports/ce-sync-gate-mirror-report.json）。同步流程必须先建镜像再以 --mirror 过门禁；内部源码门禁 FAIL 属预期，禁止放宽词表。"
+    },
+    {
+      "id": "CENTRAL-RELEASE",
+      "severity": "resolved",
+      "detail": "Maven Central 已发布（2026-12-05）：deployment 4ca5634c-daef-40aa-8abc-f8541a478037，25 构件 / 50 组件、0 错误、状态 PUBLISHED；repo1 全量核对 110/110（pom/jar/sources/javadoc/asc）。签名根因为 GNUPGHOME 中 2026-02 遗留的 gnupg_spawn_agent_sentinel.lock / pubring.kbx.lock 导致 gpg-agent 无法启动；清理后私钥（实为无口令）签名成功。上传期间本机 DNS 故障，临时 hosts 映射 central.sonatype.com 后完成，发布后已移除。"
+    },
+    {
+      "id": "GITHUB-UNREACHABLE",
+      "severity": "blocked",
+      "detail": "GitHub 推送未完成：仓库只有 gitee origin，无 github remote；实测 github.com:443 连接超时/重置（ls-remote 三个仓库均失败）。CE 独立仓 ooder-chatnext-ce 尚未创建；网络与远端就绪后 git remote add github <url> && git push -u github ce/5.1。"
+    }
+  ]
+}

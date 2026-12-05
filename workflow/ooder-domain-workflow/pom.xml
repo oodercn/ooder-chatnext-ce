@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ★ 2026-10-26（P0-5）：B 领域包按《B/C 层边界规范 V3》§10 建设。 -->
+    <parent>
+        <groupId>net.ooder</groupId>
+        <artifactId>workflow</artifactId>
+        <version>5.1.0-ce</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>ooder-domain-workflow</artifactId>
+    <version>5.1.0-ce</version>
+    <packaging>jar</packaging>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <name>Ooder Domain Bpmdemo1</name>
+    <description>
+        B 层领域包（注解载体 + 声明资源）：
+          · net.ooder.workflow.domain.** —— @Aggregation 契约接口与行模型
+          · domain.yaml / module/modules.yaml / dicts / authz / flow-decl / release/bundles.yaml
+          · META-INF/ooder/project.json —— 工程清单
+        禁止依赖 ouc-core / ooder-codegen-*；依赖一律 provided，不重打包。
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-annotation</artifactId>
+            <version>5.1.0-ce</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- @Controller（视图契约接口）在 spring-context；由宿主提供，不重打包 -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 继承父 POM pluginManagement 中的 assert-class-major（package 阶段校验 class 主版本 = 69） -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

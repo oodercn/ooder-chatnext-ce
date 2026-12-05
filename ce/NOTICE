@@ -1,0 +1,32 @@
+Ooder ChatNext Community Edition 5.1.0 (CE)
+Copyright (c) 2026 Ooder. https://ooder.cn
+
+本发行物仅包含 ce/manifest/module-whitelist.json 白名单内的模块，由 CI 按同 commit 号
+从内部仓镜像；未列入白名单的宿主、编排引擎、driver/small、行业插件与多租户治理均不在 CE 中。
+
+许可分布
+  MIT        : agent-sdk-*（core / starter / cli / cli-starter / skill-spi / context-spi /
+               skills-framework / mcp）、llm-sdk、scene-spi、scene-bpm-contract、
+               ooder-sc-sdk、ooder-domain-spi、shared/chatnext-shared、
+               tiny-driver、workflow-adapter、chatnext-min（见 ce/LICENSE）
+  Apache-2.0 : vfs-core、ooder-domain-workflow（补丁见 ce/patches/vfs-core-license.patch）
+
+商标与非背书
+  Ooder、ChatNext 及相关标识为 Ooder 的商标。本 NOTICE 不构成对任何第三方商标的授权或背书。
+
+来源与地址
+  内部主仓      : https://gitee.com/ooderCN/studio
+  Agent SDK 公共仓: https://github.com/oodercn/ooder-sdk
+  CE 独立仓     : 待创建（提案 §12.1）
+  官网          : https://ooder.cn
+
+配置说明
+  QUICK_START.md 中的 https://skillcenter.ooder.net 与 https://vfs.ooder.net 仅为示例值，
+  不是 SDK builder 的默认值；私有化部署必须显式配置 skillCenterUrl / vfsUrl。
+
+第三方依赖
+  见 THIRD-PARTY-NOTICES.md（发布时由 CycloneDX SBOM 生成最终版，本文件为模板）。
+
+发布状态
+  CE 分支 ce/5.1 已推送远端留证（文档、门禁报告、真实环境截图），但未打 tag。
+  未发布：5.1.0-ce 构件与 npm 包均未生成、未上传；CE 仓待创建，八步运行时验收未执行。

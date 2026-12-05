@@ -1,0 +1,10 @@
+target/
+**/target/
+.m2-fresh/
+data/
+logs/
+*.log
+*.class
+.idea/
+.vscode/
+.DS_Store

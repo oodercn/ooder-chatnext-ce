@@ -1,0 +1,139 @@
+{
+  "ceVersion": "5.1.0-ce",
+  "parents": [
+    "net.ooder:ooder-platform",
+    "net.ooder:agent-sdk",
+    "net.ooder:workflow",
+    "net.ooder:ooder-sc-sdk",
+    "net.ooder:ooder-chatnext-ce"
+  ],
+  "modules": [
+    "net.ooder:ooder-annotation",
+    "net.ooder:scene-bpm-contract",
+    "net.ooder:llm-sdk",
+    "net.ooder:agent-sdk-core",
+    "net.ooder:context-spi",
+    "net.ooder:agent-sdk-spring-boot-starter",
+    "net.ooder:agent-sdk-cli",
+    "net.ooder:agent-sdk-cli-starter",
+    "net.ooder:ooder-sc-spi",
+    "net.ooder:ooder-sc-client",
+    "net.ooder:ooder-sc-spring-boot-starter",
+    "net.ooder:ooder-sc-testkit",
+    "net.ooder:skills-framework",
+    "net.ooder:agent-sdk-mcp",
+    "net.ooder:skill-spi",
+    "net.ooder:scene-spi",
+    "net.ooder:ooder-domain-spi",
+    "net.ooder:ooder-domain-workflow",
+    "net.ooder:vfs-ce-fs",
+    "net.ooder:vfs-standalone"
+  ],
+  "excludedSources": [
+    "agent-sdk/agent-sdk-core/src/main/java/net/ooder/sdk/service/storage/vfs"
+  ],
+  "unresolved": [],
+  "changes": [
+    {
+      "path": "pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "workflow/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ooder-sc-sdk/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ce/pom.xml",
+      "action": "unchanged"
+    },
+    {
+      "path": "ooder-common/ooder-annotation/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "scene-bpm-contract/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/llm-sdk/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/agent-sdk-core/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/context-spi/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/agent-sdk-spring-boot-starter/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/agent-sdk-cli/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/agent-sdk-cli-starter/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ooder-sc-sdk/ooder-sc-spi/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ooder-sc-sdk/ooder-sc-client/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ooder-sc-sdk/ooder-sc-spring-boot-starter/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ooder-sc-sdk/ooder-sc-testkit/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/skills-framework/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/agent-sdk-mcp/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "agent-sdk/skill-spi/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "scene-spi/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ooder-domain-spi/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "workflow/ooder-domain-workflow/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ce/vfs/vfs-ce-fs/pom.xml",
+      "action": "rewritten"
+    },
+    {
+      "path": "ce/vfs/vfs-standalone/pom.xml",
+      "action": "rewritten"
+    }
+  ],
+  "note": "由 _tools/ce-mirror-build.mjs 生成：版本统一 + 聚合模块裁剪 + 依赖闭包检查"
+}

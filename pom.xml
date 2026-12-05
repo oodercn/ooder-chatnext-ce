@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ★ 2026-10-07（根 pom 统一 pin）：本 pom 由「纯聚合器」升级为「聚合器 + 父 POM」。
+         继承 spring-boot-starter-parent 以**保留**各服务模块原有的插件管理
+         （spring-boot-maven-plugin repackage、资源过滤 @..@ 定界符等），
+         再在其上追加全仓统一的 dependencyManagement（见下方 jedis）。
+
+         历史问题（业财对账无法启动的根因）：本仓库 22+ 个 fat-jar 服务模块此前各自
+         直接以 spring-boot-starter-parent 为 parent，其祖父 spring-boot-dependencies:2.7.18
+         把 redis.clients:jedis 钉在 **3.8.0**；而 ooder-common-client（RedisCache/JDSServer）
+         按 **4.4.6** 编译 ⇒ Jedis.del(String) 期望 long / 实得 Long ⇒ NoSuchMethodError
+         （Error，不被 catch(Exception) 捕获）⇒ JDSServer.connect/invalidateSession 失败 ⇒
+         CtBPMCacheManager 构造失败 ⇒ remoteAvailable=false ⇒ 远程 BPM 全链返回 null ⇒
+         财务流程（业财对账）无法启动。
+
+         修复口径：根 pom 作为「最近祖先」，其 dependencyManagement 优先于
+         spring-boot-starter-parent → 一处钉定即治全仓，各模块不再需要逐个手写 jedis。
+         与 aiserver / bpm-server / org-server / vfs-namenode-server 既有口径一致。 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.3</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>net.ooder</groupId>
+    <artifactId>ooder-platform</artifactId>
+    <version>5.1.0-ce</version>
+    <packaging>pom</packaging>
+
+    <name>OODER Platform</name>
+    <description>OODER Platform - Aggregator POM for all modules</description>
+    <url>https://github.com/oodercn/ooder-chatnext-ce</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://www.opensource.org/licenses/mit-license.php</url>
+            <distribution>repo</distribution>
+            <comments>MIT License</comments>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>IhyTdX</name>
+            <email>18683731@qq.com</email>
+            <organization>ooder</organization>
+            <organizationUrl>https://ooder.cn</organizationUrl>
+            <roles>
+                <role>Developer</role>
+            </roles>
+            <timezone>+8</timezone>
+        </developer>
+    </developers>
+
+    <scm>
+        <url>https://github.com/oodercn/ooder-chatnext-ce</url>
+        <connection>scm:git:https://github.com/oodercn/ooder-chatnext-ce.git</connection>
+        <developerConnection>scm:git:https://github.com/oodercn/ooder-chatnext-ce.git</developerConnection>
+        <tag>v5.0.0</tag>
+    </scm>
+
+    <modules>
+        <module>scene-bpm-contract</module>
+        <module>agent-sdk</module>
+        <module>ooder-sc-sdk</module>
+        <module>workflow</module>
+        <module>scene-spi</module>
+        <module>ooder-domain-spi</module>
+        <module>ooder-common/ooder-annotation</module>
+        <module>ce</module>
+    </modules>
+
+    <properties>
+        <!-- ★ 2026-10-17（§5.38 第 0 段：收口版本旋钮）：**唯一真源**。
+             全仓编译级别的唯一旋钮就是本行 —— 升级时只改它一处。
+             注意：**不要**再把 maven.compiler.source / maven.compiler.target 当作旋钮
+             —— 本机 `C:\Users\Administrator\.m2\settings.xml` 默认激活 profile `jdk-1.8`
+             （<maven.compiler.source>1.8</maven.compiler.source>），而 settings 的 user 属性
+             **优先级高于 POM 属性**：写在 properties 里的同名键会被静默覆盖成 1.8（实测）。
+             真正的收口点是 pluginManagement 里 maven-compiler-plugin 的 <release>${java.version}</release>
+             （插件 <configuration> 优先级最高，settings 覆盖不到）。 -->
+        <java.version>25</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- ★ 2026-10-07：全仓统一 jedis 版本（覆盖 spring-boot-dependencies 的 3.8.0）。
+             与 ooder-common（<jedis.version>4.4.6</jedis.version>）及 ooder-common-client 的
+             编译期 API 保持一致。 -->
+        <jedis.version>4.4.6</jedis.version>
+        <!-- ★ 2026-08-13: 统一跳过 javadoc/source/gpg，显著加速打包（此前多子模块执行 attach-javadocs/attach-sources 极慢） -->
+        <maven.javadoc.skip>true</maven.javadoc.skip>
+        <maven.source.skip>true</maven.source.skip>
+        <gpg.skip>true</gpg.skip>
+        <!-- ★ 2026-11-29：ooder-pro 的 copy-rad-plugin（prepare-package）需要
+             net.ooder:ooder-plugins-rad:${ooder.version} 构件，而 ood-plugs/ooder-rad
+             反向依赖 ooder-studio:lib（host 基线库）——两者版本相同，Maven 会把 rad
+             排在 ooder-studio 之后，形成隐式构建环：干净本地仓库首次全量构建时
+             ooder-studio 先于 rad 执行，复制阶段必然解析失败（5.0.0 起暴露）。
+             置 true 仅用于引导阶段（先装宿主基线库 → 再编 rad），正常构建必须为 false，
+             否则 Studio.jar 的 lib/ 会缺 ooder-plugins-rad.jar（控制台登录端点会 404）。
+             build.ps1 检测到本地仓库缺 rad 构件时自动执行该引导，无需手工传参。 -->
+        <rad.copy.skip>false</rad.copy.skip>
+        <!-- ★ 2026-12-02（模板管理审计）：模板中心三件套随 Studio 发布到 target/lib。
+             与 rad.copy.skip 同理，仅在本地仓库缺模板构件时用于引导；正常构建保持 false。 -->
+        <template.copy.skip>false</template.copy.skip>
+    </properties>
+
+    <!-- ==================== ★ 2026-10-07：全仓统一版本仲裁（根 pom 作为最近祖先，优先级高于
+         spring-boot-starter-parent → spring-boot-dependencies） ====================
+         说明：此处只需放置「编译期 API 与运行期必须一致、且上游 BOM 会钉错版本」的依赖。
+         已核实冲突：spring-boot-dependencies:2.7.18 的 <jedis.version>=3.8.0，
+         而 ooder-common-client 按 4.4.6 编译（Jedis.del(String) → long）。
+         新增冲突项请在此登记，勿再散落到各模块。 -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>redis.clients</groupId>
+                <artifactId>jedis</artifactId>
+                <version>${jedis.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!--
+      ★ 2026-09-16 统一加固：强制全量 javac，关闭增量编译（对所有子模块生效）。
+
+      背景：本仓库存在多模块交叉依赖，且 IDE(ECJ) 会参与编译。当依赖模块新增/移动类型时，
+      增量编译可能跳过重编而产出「错误态 class」—— ECJ 仍会输出 .class 文件，但内部嵌入
+      "Unresolved compilation problems: ..."，运行期表现为 NoClassDefFoundError 或字段缺失，
+      且**构建显示 SUCCESS**，极难定位。
+
+      已实测受害（两次同类事故）：
+        1) ood-plugs/ooder-bpm-web（2026-09-15）→ DBDataEngine 引用 WorkflowClientService 解析失败
+           → ESB 全量载入被一票否决 → VFS/BPM 双瘫。
+        2) vfs-store-server（2026-09-16）→ VfsStoreJdsInitializer 无法解析
+           JDSServer/ClusterClient/EsbUtil/ConfigCode → 5341 起不来。
+
+      代价：全量 javac 在本仓库规模下为分钟级，可接受；换取「构建产物可信」。
+      说明：此处刻意不指定 <version>，以免改变各模块既有 compiler 插件版本，仅注入该配置项。
+            子模块若自行声明 maven-compiler-plugin 且未指定该项，会自动合并继承此配置。
+    -->
+
+    <distributionManagement>
+        <repository>
+            <id>central</id>
+            <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
+        </repository>
+        <snapshotRepository>
+            <id>central</id>
+            <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <!-- ★ 2026-10-17（§5.38 第 0 段）：改为 `release` 单键（唯一真源 `${java.version}`）。
+                             为什么必须钉在**插件配置**而不是只放在 <properties>：
+                             · 本机 settings.xml 默认激活 profile `jdk-21`（<maven.compiler.target>21</maven.compiler.target>），
+                               而 settings 的 user 属性**优先级高于 POM 属性** —— 只放 properties 会被它覆盖；
+                             · 插件 <configuration> 的显式赋值优先级最高（高于 settings user 属性、也高于子模块 properties），
+                               故此处是全仓唯一有效的收口点。
+                             为什么用 `release` 而不是 `source/target`：
+                             · `release` 同时约束语言级别与 **JDK API 面**（javac 的 release 语义），是升级到 17/21/25 时
+                               暴露 API 差异（已移除的 sun.*/Nashorn/CORBA 等）的唯一可靠手段；
+                             · maven-compiler-plugin 在 release 存在时忽略 source/target ⇒ 子模块残留的
+                               <source>11</source> 一律**失效**，这正是"70 个开关收敛成 1 个"的实现方式。
+                             升级路径：只改根 pom 的 <java.version>（17 → 21 → 25），本处无需再动。 -->
+                        <release>${java.version}</release>
+                        <!-- ★ 2026-10-17（§5.38 第 1 段实测）：**必须显式 -proc:full**。
+                             JDK 23 起 javac 改变了注解处理的默认行为：**不再从 classpath 隐式发现处理器**。
+                             本仓大量模块把 Lombok 声明为 <scope>provided</scope>（靠 classpath 发现），
+                             于是用 JDK 25 编译时 Lombok **静默不执行** —— 表现为大面积
+                             "找不到符号: 变量 log"（@Slf4j）与 "@Data 的 getter 缺失"（实测
+                             ouc/a2ui/a2ui-mvp-core 的 AbstractComponentBuilder / OODMetadata）。
+                             加 -proc:full 即恢复 JDK 21 及之前的行为；对已声明 annotationProcessorPaths
+                             的模块无副作用（那些模块本就带 -processorpath，处理是开启的）。 -->
+                        <compilerArgs>
+                            <arg>-proc:full</arg>
+                        </compilerArgs>
+                        <encoding>UTF-8</encoding>
+                        <useIncrementalCompilation>false</useIncrementalCompilation>
+                    </configuration>
+                </plugin>
+                <!-- ★ P5(2026-10-15)：JDK 17+ 强封装下，cglib 反射 ClassLoader.defineClass 会抛
+                     InaccessibleObjectException（实测：ooder-plugs/ooder-rad 的
+                     DataSourceManagementServiceTest → EsbBeanManager → cglib 初始化失败；
+                     平台**启动**脚本本已带同等 JVM 参数，见 deploy-pkg-win/studio/start.bat，
+                     此处为**测试 fork 的 JVM** 补齐）。
+                     已自设 argLine 的模块（ooder-pro / ouc-core）会覆盖本项，不受影响。
+                     （注意：本注释内不得出现连续两个连字符，XML 注释语法禁止。） -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+                    </configuration>
+                </plugin>
+
+                <!-- 5.0 发布插件版本统一收口（子模块只声明 groupId/artifactId 即可） -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>3.3.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>3.11.2</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-gpg-plugin</artifactId>
+                    <version>3.2.4</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.sonatype.central</groupId>
+                    <artifactId>central-publishing-maven-plugin</artifactId>
+                    <version>0.12.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <!-- ==================== ★ 2026-10-17（§5.38 第 0 段）：编译级别与 JDK 的「守门」 ====================
+             为什么需要它：本仓历史上有 70 个模块把编译级别写死在**自己**的 pom 里
+             （47 个 maven.compiler.source=11 + 23 个 java.version=11）。收口成单键后，
+             任何一次"顺手写回 11"都会静默把该模块拉回旧级别 —— 必须让构建**失败**而不是沉默漂移。
+
+             requireProperty 的 regex 用 `${maven.compiler.release}`（而不是字面量）：
+             它由根 pom 的唯一真源派生 ⇒ 升级时改 <java.version> 一处即可，本处无需同步，也不会写歪。
+             子模块若再写 <maven.compiler.source>11</maven.compiler.source> ⇒ regex 不再匹配 ⇒ validate 阶段即失败。
+             （注：本注释内不得出现连续两个连字符，XML 注释语法禁止。） -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <!-- ★ 3.3.0 而非最新：本机 m2 离线可用（enforcer-api / enforcer-rules 仅落到 3.3.0），
+                     升级该插件需先联网预热 m2，与本次"收口版本旋钮"无关。 -->
+                <version>3.3.0</version>
+                <executions>
+                    <execution>
+                        <id>enforce-compiler-single-source</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <!-- ① 构建必须用 JDK 17+：Boot 3.5.3 的 maven 插件是 class file 61，
+                                     在 JDK 11 下会 UnsupportedClassVersionError（本会话实测）。fail-fast 好过中途炸。 -->
+                                <requireJavaVersion>
+                                    <version>[17,)</version>
+                                    <message>构建必须用 JDK 17+（Boot 3.5.3 插件基线）。当前 JAVA_HOME 过低，请指向 E:\jdk-25.0.4.1+1。</message>
+                                </requireJavaVersion>
+                                <!-- ② 唯一真源存在 -->
+                                <requireProperty>
+                                    <property>java.version</property>
+                                    <message>根 pom 的 &lt;java.version&gt; 缺失：编译级别唯一真源被破坏。</message>
+                                </requireProperty>
+                                <!-- ③ 编译级别唯一旋钮不可被覆写：release 必须等于根 pom 的 java.version。
+                                     为什么校验 release 而不是 source/target：本机 settings.xml 会注入
+                                     maven.compiler.source/target（1.8 或 21），校验它们必然误报；
+                                     release 没有被任何 settings 注入，是真正归我们管的那个键。 -->
+                                <requireProperty>
+                                    <property>maven.compiler.release</property>
+                                    <regex>^${java.version}$</regex>
+                                    <message>禁止覆写编译级别：maven.compiler.release 必须等于根 pom 的 java.version（唯一真源），请删除本模块的 &lt;maven.compiler.release&gt; 覆写。</message>
+                                </requireProperty>
+                            </rules>
+                            <fail>true</fail>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- ==================== ★ W4-①：可选 profile（默认不参与聚合构建） ==================== -->
+    <profiles>
+        <!--
+          ★ 为什么桌面端**不能**直接进 <modules>（实测与选型结论）：
+            平台基线是 **JDK 11**（`E:\jdk-11.0.22+7`），而 codeAgent 桌面端是
+            **JDK 25 + JavaFX 25 + JCEF 146** 的独立基线（New JavaFX 与 JDK 强绑定：
+            JavaFX 25 要求 JDK 23+）。把桌面端放进默认聚合 ⇒ 用 JDK 11 跑根构建**必然编译失败**。
+          故此处做成**显式激活的可选 profile**：
+            · 默认（`mvn ... package`）→ 与历史完全一致，桌面端不参与；
+            · 需要构建桌面端时：`mvn -Pdesktop -s D:\maven\.m2\settings.xml -f pom.xml -pl ooder-codeagent-desktop -am package`
+              （或 `-Pdesktop` 全量，但**必须**用 JDK 25 作为 JAVA_HOME）。
+
+          注：不用 <activation><jdk> 自动激活 —— 若有人用 JDK 25 跑**平台**全量构建，
+              平台各模块（Spring Boot 2.7 / Java 11 基线）并不保证通过，自动激活会把"能编过"
+              变成"看运气"。显式激活 = 意图明确。
+        -->
+        <profile>
+            <id>desktop</id>
+            <modules>
+                <module>ooder-codeagent-desktop</module>
+            </modules>
+        </profile>
+
+        <!-- ==================== 5.0 开源发布：Maven Central ====================
+             仅显式激活（-Pcentral-release）时生效，默认构建不签名、不上传。
+             用法：
+               mvn -Pcentral-release -Dgpg.skip=false -Dmaven.javadoc.skip=false \
+                   -Dmaven.source.skip=false -DskipTests deploy
+             口令从环境变量 MAVEN_GPG_PASSPHRASE 读取，不写入仓库。 -->
+        <profile>
+            <id>central-release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <configuration>
+                            <skipSource>${maven.source.skip}</skipSource>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <configuration>
+                            <skip>${maven.javadoc.skip}</skip>
+                            <doclint>none</doclint>
+                            <additionalJOption>-Xdoclint:none</additionalJOption>
+                            <failOnError>false</failOnError>
+                            <quiet>true</quiet>
+                            <charset>UTF-8</charset>
+                            <encoding>UTF-8</encoding>
+                            <docencoding>UTF-8</docencoding>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <configuration>
+                            <skip>${gpg.skip}</skip>
+                            </configuration>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <tokenAuth>true</tokenAuth>
+                            <autoPublish>true</autoPublish>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>

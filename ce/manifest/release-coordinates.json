@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "functionalVersion": "5.1.0",
+  "cePublishVersion": "5.1.0-ce",
+  "ceNpmPackage": "@ooder/chatnext-min",
+  "internalVersionPolicy": "内部商业版保留 5.0.x；agent-sdk-mcp 现为 5.1.0-SNAPSHOT，禁止与 CE 同号发布",
+  "rules": [
+    {
+      "id": "C1",
+      "severity": "blocker",
+      "check": "任一白名单模块内部版本（去 -SNAPSHOT 后）等于 cePublishVersion ⇒ 阻断",
+      "evidence": "ce-sync-gate 解析各模块 pom.xml 自身坐标"
+    },
+    {
+      "id": "C2",
+      "severity": "blocker",
+      "check": "cePublishVersion 必须带 -ce 隔离后缀；不得直接使用 functionalVersion 覆盖内部 5.1.0-SNAPSHOT/5.1.0",
+      "evidence": "裁定理由：内部 agent-sdk-mcp=5.1.0-SNAPSHOT，与 CE 5.1.0 同号会污染 Maven Central"
+    },
+    {
+      "id": "C3",
+      "severity": "warn",
+      "check": "内部出现与 functionalVersion 同号 SNAPSHOT 时告警，提醒 CE 必须保持 -ce 后缀",
+      "evidence": "内部 agent-sdk-mcp=5.1.0-SNAPSHOT（已实测）"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "tool": "ce-eight-step",
+  "mode": "preflight",
+  "baseUrl": null,
+  "generatedAt": "2026-12-03T11:30:38.277Z",
+  "counts": {
+    "preflightPass": 8,
+    "preflightFail": 0,
+    "runtimePass": 0,
+    "runtimeFail": 0,
+    "runtimeSkip": 8
+  },
+  "READY": "NOT_READY",
+  "note": "仅静态预检；CE 未部署，运行时八步未执行",
+  "steps": [
+    {
+      "step": 1,
+      "name": "docker compose up 成功，三服务健康",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "ce/deploy/compose.yaml",
+          "ce/deploy/docker-compose.template.yml"
+        ],
+        "checks": [
+          "ce/deploy/compose.yaml"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    },
+    {
+      "step": 2,
+      "name": "定义 SkillCard 并注册成功，能力可检索",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "agent-sdk/agent-sdk-core/src/main/java/net/ooder/sdk/agentdir/capability/SkillCard.java"
+        ],
+        "checks": [
+          "agent-sdk/agent-sdk-core/src/main/java/net/ooder/sdk/agentdir/capability/SkillCard.java"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    },
+    {
+      "step": 3,
+      "name": "通过 MCP 连接外部工具并成功调用",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "agent-sdk/agent-sdk-mcp/pom.xml"
+        ],
+        "checks": [
+          "agent-sdk/agent-sdk-mcp/pom.xml"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    },
+    {
+      "step": 4,
+      "name": "使用 Tiny 模型完成一轮对话",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "scene-engine/src/main/java/net/ooder/scene/driver/tiny/TinyLlmProvider.java"
+        ],
+        "checks": [
+          "scene-engine/src/main/java/net/ooder/scene/driver/tiny/TinyLlmProvider.java"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    },
+    {
+      "step": 5,
+      "name": "对话产物写入 VFS 并可读回",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "vfs-core/pom.xml",
+          "ce/vfs/vfs-ce-fs/src/main/java/net/ooder/ce/fs/CeFsBackend.java"
+        ],
+        "checks": [
+          "ce/vfs/vfs-ce-fs/src/main/java/net/ooder/ce/fs/CeFsBackend.java"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    },
+    {
+      "step": 6,
+      "name": "Agent B 通过 A2A 调用 Agent A 并拿到结果",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "agent-sdk/agent-sdk-core/src/main/java/net/ooder/sdk/agentdir/registry/AgentRegistry.java"
+        ],
+        "checks": [
+          "agent-sdk/agent-sdk-core/src/main/java/net/ooder/sdk/agentdir/registry/AgentRegistry.java"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    },
+    {
+      "step": 7,
+      "name": "发起流程、生成待办、办理并流转结束",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "scene-adapter-workflow/src/main/java"
+        ],
+        "checks": [
+          "scene-adapter-workflow/src/main/java/net/ooder/scene/workflow/SqlSceneWorkflowManager.java"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    },
+    {
+      "step": 8,
+      "name": "chatnext-min 页面可见对话/产物/模型切换",
+      "preflight": "PASS",
+      "evidence": {
+        "files": [
+          "ooder-pro/src/main/resources/static/shared/chatnext-base",
+          "shared/chatnext-shared/contract/events.contract.json"
+        ],
+        "checks": [
+          "shared/chatnext-shared/contract/events.contract.json"
+        ]
+      },
+      "runtime": "SKIP",
+      "runtimeEvidence": null
+    }
+  ]
+}

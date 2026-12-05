@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ChatNext 5.1 CE · 本地验收台</title>
+<style>
+  :root{--bg:#0b1020;--panel:#141b30;--panel2:#1b2440;--ink:#e8edf7;--muted:#9aa8c4;--line:#2b3657;--accent:#6ea8ff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--mono:ui-monospace,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 22px}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .row{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  .status{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;border:1px solid var(--line);background:var(--panel2)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,textarea{width:100%;background:#0e1730;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:9px 10px;font:14px/1.5 var(--mono)}
+  textarea{min-height:76px;resize:vertical}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+  button.primary{background:#1d3b73;border-color:#3c67b5}
+  button:hover{border-color:var(--accent)}
+  .log{background:#0a1226;border:1px solid var(--line);border-radius:10px;padding:12px;font:12.5px/1.55 var(--mono);color:#cbd6ec;min-height:260px;max-height:380px;overflow:auto;white-space:pre-wrap}
+  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .meta div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--muted)}
+  .meta b{display:block;color:var(--ink);font-size:16px;font-family:var(--mono);margin-top:2px}
+  .hint{color:var(--muted);font-size:12px;margin-top:8px}
+  footer{color:var(--muted);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ChatNext 5.1 CE · 本地验收台</h1>
+  <div class="sub">只连本机 <code>vfs-standalone</code>（5.1.0-ce），不依赖商业宿主；用于验证 health / PUT / GET / LIST / DELETE。</div>
+
+  <div class="status">
+    <span class="pill"><span id="dot" class="dot"></span><span id="healthText">未检查</span></span>
+    <span class="pill">API <b id="apiBase"></b></span>
+    <span class="pill">版本 <b>5.1.0-ce</b></span>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>操作</h2>
+      <label for="key">键（key）</label>
+      <input id="key" value="chatnext-demo">
+      <label for="value">值（value，UTF-8 文本）</label>
+      <textarea id="value">ChatNext 5.1 CE 本地写入成功</textarea>
+      <div class="btns">
+        <button class="primary" onclick="act('health')">健康检查</button>
+        <button class="primary" onclick="act('put')">写入</button>
+        <button onclick="act('get')">读取</button>
+        <button onclick="act('list')">列表</button>
+        <button onclick="act('delete')">删除</button>
+      </div>
+      <div class="meta">
+        <div>最近状态<b id="lastStatus">—</b></div>
+        <div>键数量<b id="keyCount">—</b></div>
+        <div>最近动作<b id="lastAction">—</b></div>
+      </div>
+      <div class="hint">数据落在 <code>-Dooder.ce.fs.path</code> 指定的目录；集合固定为 <code>artifacts</code>。</div>
+    </div>
+
+    <div class="card">
+      <h2>响应</h2>
+      <div id="log" class="log">等待操作…</div>
+    </div>
+  </div>
+
+  <footer>CE 5.1 reference only · 无鉴权/TLS/HA · 仅用于本地闭环验证</footer>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const API = (params.get('api') || 'http://127.0.0.1:55341').replace(/\/$/, '');
+  document.getElementById('apiBase').textContent = API;
+  const logEl = document.getElementById('log');
+  const dot = document.getElementById('dot');
+  const healthText = document.getElementById('healthText');
+
+  function log(title, status, body) {
+    document.getElementById('lastStatus').textContent = status;
+    document.getElementById('lastAction').textContent = title;
+    logEl.textContent = `[${new Date().toLocaleTimeString()}] ${title}\nHTTP ${status}\n\n${body}`;
+  }
+
+  async function call(method, path, body) {
+    const opt = { method, headers: {} };
+    if (body !== undefined) { opt.headers['Content-Type'] = 'text/plain; charset=utf-8'; opt.body = body; }
+    const res = await fetch(API + path, opt);
+    const text = await res.text();
+    return { status: res.status, text };
+  }
+
+  async function refreshCount() {
+    try {
+      const r = await call('GET', '/artifacts');
+      const keys = JSON.parse(r.text).keys || [];
+      document.getElementById('keyCount').textContent = keys.length;
+    } catch (_) {}
+  }
+
+  async function act(kind) {
+    const key = document.getElementById('key').value.trim();
+    try {
+      if (kind === 'health') {
+        const r = await call('GET', '/health');
+        dot.className = 'dot ' + (r.status === 200 ? 'ok' : 'bad');
+        healthText.textContent = r.status === 200 ? '健康 UP' : '异常';
+        log('GET /health', r.status, r.text);
+      } else if (kind === 'put') {
+        const r = await call('PUT', '/artifacts/' + encodeURIComponent(key), document.getElementById('value').value);
+        log('PUT /artifacts/' + key, r.status, r.text);
+        await refreshCount();
+      } else if (kind === 'get') {
+        const r = await call('GET', '/artifacts/' + encodeURIComponent(key));
+        log('GET /artifacts/' + key, r.status, r.text);
+      } else if (kind === 'list') {
+        const r = await call('GET', '/artifacts');
+        log('GET /artifacts', r.status, r.text);
+        try {
+          const keys = JSON.parse(r.text).keys || [];
+          document.getElementById('keyCount').textContent = keys.length;
+        } catch (_) {}
+      } else if (kind === 'delete') {
+        const r = await call('DELETE', '/artifacts/' + encodeURIComponent(key));
+        log('DELETE /artifacts/' + key, r.status, r.text || '(no body)');
+        await refreshCount();
+      }
+    } catch (e) {
+      dot.className = 'dot bad';
+      healthText.textContent = '连接失败';
+      log(kind, 'ERR', '无法连接 API：' + e.message + '\n请确认 vfs-standalone 已启动，且端口一致。');
+    }
+  }
+
+  act('health').then(() => act('list'));
+</script>
+</body>
+</html>

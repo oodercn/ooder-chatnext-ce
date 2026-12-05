@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ooder 开源 5.1 审计说明：从 Central 发布到 ChatNext 5.1 消费</title>
+<style>
+  :root{--bg:#0b1020;--panel:#141b30;--panel2:#1b2440;--ink:#e8edf7;--muted:#9aa8c4;--line:#2b3657;--accent:#6ea8ff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.hero{background:radial-gradient(1000px 400px at 20% -10%,#1d3b73 0%,transparent 60%),linear-gradient(135deg,#0d1630 0%,#10192f 55%,#0b1020 100%);border-bottom:1px solid var(--line);padding:70px 0 56px}
+  .kicker{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.06em}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.18;margin:18px 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:18px;max-width:820px}
+  .tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  .tag{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;color:var(--muted)}
+  .tag b{color:var(--ink);font-family:var(--mono);font-weight:600}
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:18px;overflow:auto;padding-top:11px;padding-bottom:11px;font-size:14px;white-space:nowrap}
+  main{padding:38px 0 70px}
+  section{margin:0 0 44px;scroll-margin-top:64px}
+  h2{font-size:26px;margin:0 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+  h3{font-size:18px;margin:26px 0 10px}
+  p{margin:10px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h4{margin:0 0 8px;font-size:16px}
+  .card p{color:var(--muted);font-size:14px;margin:6px 0}
+  .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);white-space:nowrap}
+  td code,li code,p code{font-family:var(--mono);font-size:13px;background:#0e1730;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+  pre{background:#0a1226;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.6}
+  .status{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}
+  .status .card{border-top:3px solid var(--muted)}
+  .status .card.pass{border-top-color:var(--ok)}
+  .status .card.wait{border-top-color:var(--warn)}
+  .big{font-size:26px;font-family:var(--mono);font-weight:700;display:block;margin-bottom:4px}
+  .arch{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;font-family:var(--mono);font-size:13px;white-space:pre;overflow:auto;line-height:1.55}
+  ol.steps{padding-left:22px}
+  ol.steps li{margin:8px 0}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:24px 0 50px;color:var(--muted);font-size:13px}
+  .note{background:#18233d;border-left:4px solid var(--warn);border-radius:6px;padding:12px 16px;color:#dbe4f6;font-size:14px;margin:16px 0}
+  .qcard{border-top:3px solid var(--accent)}
+  .qcard .qn{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.08em}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:20px 0}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  figure img{width:100%;display:block;border-bottom:1px solid var(--line)}
+  figcaption{padding:10px 14px;color:var(--muted);font-size:13px}
+  .lead{font-size:17px;color:#cbd6ec}
+  .pill{display:inline-block;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">OPEN SOURCE AUDIT · 2026-12-05</span>
+    <h1>Ooder 开源 5.1 审计说明<br>从同源镜像到 Central，再到 ChatNext 5.1 消费</h1>
+    <p class="sub lead">这份说明回答三个可核验的问题：开源 5.1 到底发布了什么、商业 ChatNext 5.1 是否真的改为消费这些发布坐标、以及切换过程中架构上究竟变了什么。所有结论都给出命令、依赖树或截图证据；未执行项单独标注。</p>
+    <div class="tags">
+      <span class="tag">功能版本 <b>5.1.0</b></span>
+      <span class="tag">发布坐标 <b>5.1.0-ce</b></span>
+      <span class="tag">Central <b>PUBLISHED</b></span>
+      <span class="tag">ChatNext <b>已切换</b></span>
+      <span class="tag">许可 <b>MIT / Apache-2.0</b></span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#verdict">审计结论</a><a href="#publish">发布事实</a><a href="#arch">架构变更</a>
+  <a href="#smoke">独立消费</a><a href="#switch">ChatNext 切换</a><a href="#test">测试证据</a>
+  <a href="#try">复现</a><a href="#faq">FAQ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="verdict">
+  <h2>审计结论</h2>
+  <p class="lead">四个状态，全部有可复核证据：发布完成、外部消费完成、商业宿主切换完成、商业源码逻辑零改动。</p>
+  <div class="status">
+    <div class="card pass"><span class="big ok">PUBLISHED</span>Central：25 构件 / 50 组件、0 错误；<code>repo1</code> 全量核对 110/110</div>
+    <div class="card pass"><span class="big ok">SMOKE_OK</span>独立工程在全新空仓库从 Central 拉取 9 个 jar，编译并运行通过</div>
+    <div class="card pass"><span class="big ok">SWITCHED</span>ChatNext 5.1：53 个业务 POM / 96 处依赖指向 <code>5.1.0-ce</code></div>
+    <div class="card"><span class="big">0</span>商业源码逻辑改动；仅 POM 坐标 + 1 个宿主 VFS 适配模块</div>
+  </div>
+  <div class="note">证据边界：发布与消费来自 Central Portal / repo1 实测；ChatNext 切换来自 clean compile、install 与依赖树；UI 截图来自 2026-12-03 的 ChatNext 5.1 回归测试，切换后未重跑 UI 回归。三类证据不混写。</div>
+</section>
+
+<section id="publish">
+  <h2>1. 发布事实：25 个坐标、110/110 可见</h2>
+  <p>CE 5.1 以 <code>5.1.0-ce</code> 为唯一发布坐标，覆盖 20 个可发布构件与 5 个父 POM。发布不是“本地 package 成功”，而是 Central Portal 状态与 <code>repo1.maven.org</code> 全量探测都通过。</p>
+  <table>
+    <thead><tr><th>项</th><th>实测结果</th></tr></thead>
+    <tbody>
+      <tr><td>deploymentId</td><td><code>4ca5634c-daef-40aa-8abc-f8541a478037</code></td></tr>
+      <tr><td>构件 / 组件</td><td>25 构件 / 50 组件（pom + jar + asc）</td></tr>
+      <tr><td>Portal 状态</td><td class="ok">PUBLISHED（2026-12-05 18:18:31 CST）</td></tr>
+      <tr><td>repo1 可见性</td><td class="ok">110/110（pom / jar / sources / javadoc / asc）</td></tr>
+      <tr><td>公开 API 规模</td><td>2,574 个顶层公开类型（20 个构件合计）</td></tr>
+      <tr><td>签名</td><td>私钥 <code>456E7D9E56E3B70F</code>；清理 gpg-agent 陈旧锁后 25 模块全部签名成功</td></tr>
+      <tr><td>上传网络</td><td>本机 DNS 故障期间临时 hosts 映射 <code>central.sonatype.com</code>，完成后已移除</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.1 套包能力域</h3>
+  <table>
+    <thead><tr><th>能力域</th><th>构件</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>Agent 运行时</td><td><code>agent-sdk-core</code></td><td>场景 / Agent / 能力 / 事件 / 路由 / 协议 / 存储</td></tr>
+      <tr><td>LLM 与 NLP</td><td><code>llm-sdk</code></td><td>多模型路由、降级、配额、上下文模板、NLP</td></tr>
+      <tr><td>上下文契约</td><td><code>context-spi</code></td><td>六层模型、地址、预算、合并 / 写语义</td></tr>
+      <tr><td>技能体系</td><td><code>skills-framework</code> + <code>skill-spi</code></td><td>发现 / 安装 / 调用 / 包管理 / MD 技能 / 同步</td></tr>
+      <tr><td>技能中心</td><td><code>ooder-sc-*</code></td><td>端口契约、客户端、自动配置、测试替身</td></tr>
+      <tr><td>场景契约</td><td><code>scene-spi</code> + <code>scene-bpm-contract</code></td><td>存储 / 组织 / 模型 SPI、BPM 枚举与元数据</td></tr>
+      <tr><td>领域契约</td><td><code>ooder-domain-spi</code> + <code>ooder-domain-workflow</code></td><td>只读端口、授权、流程表单 / 待办 / 路由</td></tr>
+      <tr><td>注解与通用类型</td><td><code>ooder-annotation</code></td><td>注解、枚举、异常、UI / 表单元数据</td></tr>
+      <tr><td>VFS 参考实现</td><td><code>vfs-ce-fs</code> + <code>vfs-standalone</code></td><td>单机 FS 后端与轻量 HTTP 面（reference only）</td></tr>
+    </tbody>
+  </table>
+  <p>父 POM：<code>ooder-platform</code>、<code>agent-sdk</code>、<code>workflow</code>、<code>ooder-sc-sdk</code>、<code>ooder-chatnext-ce</code>。7 个构件（starter / cli / mcp / testkit / vfs 参考实现）定位为 SDK 自助、测试替身或 reference only，不作为 ChatNext 运行时依赖。</p>
+</section>
+
+<section id="arch">
+  <h2>2. 架构变更：共享字节码，而不是复制代码</h2>
+  <p>这次切换的核心不是“把 CE 代码合回商业版”，而是让商业 ChatNext 在构建期直接消费 Central 上同一批 <code>5.1.0-ce</code> 字节码。链路如下：</p>
+  <div class="arch">ce/5.1 源
+   │  同源镜像 + 版本统一 + 脱敏 + 门禁
+   ▼
+25 个模块（20 构件 + 5 父 POM）
+   │  mvn deploy（GPG / sources / javadoc）
+   ▼
+Maven Central  net.ooder:*:5.1.0-ce
+   ├──────────────► 独立消费工程（9 jar → SMOKE_OK）
+   └──────────────► ChatNext 5.1（merge-to-main）
+                        ├─ 53 个业务 POM / 96 处依赖 → 5.1.0-ce
+                        ├─ 非 CE 平台模块保持 5.0.0
+                        ├─ 闭源 scene-engine 保持 5.0.1
+                        └─ sdk-host-vfs-adapter 补齐宿主 VFS 三件套</div>
+
+  <h3>2.1 坐标切换：只换 CE 构件，不搞“一刀切”</h3>
+  <table>
+    <thead><tr><th>项</th><th>切换前</th><th>切换后</th></tr></thead>
+    <tbody>
+      <tr><td>业务 POM 引用 <code>5.1.0-ce</code></td><td>0 处</td><td class="ok">53 个 POM / 96 处</td></tr>
+      <tr><td><code>agent-sdk-core</code></td><td>5.0.1</td><td class="ok">5.1.0-ce</td></tr>
+      <tr><td><code>llm-sdk</code> / <code>skills-framework</code> / <code>context-spi</code></td><td>5.0.1</td><td class="ok">5.1.0-ce</td></tr>
+      <tr><td><code>scene-spi</code> / <code>scene-bpm-contract</code></td><td>5.0.0</td><td class="ok">5.1.0-ce</td></tr>
+      <tr><td><code>ooder-annotation</code> / <code>ooder-domain-spi</code></td><td>5.0.0</td><td class="ok">5.1.0-ce</td></tr>
+      <tr><td><code>ooder-sc-client</code> / <code>ooder-sc-spi</code></td><td>5.0.0</td><td class="ok">5.1.0-ce</td></tr>
+      <tr><td><code>scene-engine</code>（闭源内核）</td><td>5.0.1</td><td>5.0.1（不变）</td></tr>
+      <tr><td>非 CE 平台模块（vfs-web / common-client / config / workflow）</td><td>5.0.0</td><td>5.0.0（不变）</td></tr>
+    </tbody>
+  </table>
+  <p>Provider 模块（<code>agent-sdk/**</code>、<code>scene-spi</code>、<code>scene-bpm-contract</code>、<code>ooder-common/ooder-annotation</code>、<code>ooder-sc-sdk/**</code>、<code>ooder-domain-spi</code>、<code>workflow/ooder-domain-workflow</code>）不参与替换：它们的发布件由 CE 镜像产出，商业侧只负责消费。</p>
+
+  <h3>2.2 宿主 VFS 适配：CE 剔除的三个类，商业侧同包名补齐</h3>
+  <p>CE 的 <code>agent-sdk-core</code> 不包含 <code>net.ooder.sdk.service.storage.vfs</code>（<code>VfsManager</code> / <code>VfsSyncService</code> / <code>VfsPermission</code>），唯一外部消费方是闭源 <code>scene-engine</code>。切换后新增商业侧模块 <code>sdk-host-vfs-adapter</code>：</p>
+  <ul>
+    <li>以<strong>相同 FQN</strong> 提供三件套，不修改包名与签名，<code>scene-engine</code> 的 discovery / flow 包无需改代码。</li>
+    <li>依赖：<code>agent-sdk-core:5.1.0-ce</code>（SyncEvent / SyncListener）、<code>ooder-vfs-web:5.0.0</code>（CtVfsFactory / CtVfsService）、<code>ooder-common-client:5.0.0</code>（FileInfo / Folder）、<code>ooder-annotation:5.1.0-ce</code>（JDSException）、<code>slf4j-api</code>。</li>
+    <li>理由：如果为了这三个类保留商业 <code>agent-sdk-core:5.0.1</code>，Maven 会把 5.0.1 拉回 classpath，造成 5.0.1 与 5.1.0-ce 混用；独立适配模块把边界切干净。</li>
+  </ul>
+
+  <h3>2.3 版本边界：不制造“同号不同内容”</h3>
+  <p>CE 坐标带 <code>-ce</code> 后缀，避免与内部 <code>5.1.0-SNAPSHOT</code> / <code>5.0.x</code> 同号；非 CE 平台模块仍保持 <code>5.0.0</code>，闭源 <code>scene-engine</code> 保持 <code>5.0.1</code>。依赖树核对结果：ChatNext 侧所有 CE 构件均为 <code>5.1.0-ce</code>，没有 5.0.x 残留。</p>
+</section>
+
+<section id="smoke">
+  <h2>3. 独立消费：不是“本仓反应堆能编”，而是 Central 能拉</h2>
+  <p>为了排除“只在同仓 reactor 里能编译”的假阳性，新增独立工程 <code>ce/smoke/consumer</code>，不继承任何 ooder POM，使用全新空本地仓库强制从 Central 下载。</p>
+  <table>
+    <thead><tr><th>项</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>依赖坐标</td><td>7 个直接依赖，全部 <code>net.ooder:*:5.1.0-ce</code></td></tr>
+      <tr><td>实际下载</td><td class="ok">9 个 <code>net.ooder</code> jar（含传递依赖）</td></tr>
+      <tr><td>编译</td><td class="ok"><code>clean compile</code> BUILD SUCCESS</td></tr>
+      <tr><td>运行</td><td class="ok"><code>exec:java</code> 输出 <code>SMOKE_OK</code></td></tr>
+      <tr><td>覆盖点</td><td>注解、BPM 契约、上下文地址、<code>StorageProvider</code>、SDK 类型</td></tr>
+    </tbody>
+  </table>
+  <pre><code># 全新空仓库，强制从 Central 拉取
+mvn -B -Dmaven.repo.local=.m2-fresh -f ce/smoke/consumer/pom.xml clean compile
+mvn -B -Dmaven.repo.local=.m2-fresh -f ce/smoke/consumer/pom.xml exec:java
+# 期望输出：SMOKE_OK</code></pre>
+  <p>这一步证明 CE 构件对“外部开发者”可用；下一步才证明 ChatNext 商业宿主真的改用了这些坐标。</p>
+</section>
+
+<section id="switch">
+  <h2>4. ChatNext 5.1 切换与实测截图</h2>
+  <p class="lead">切换提交 <code>085e4f77c2</code> 已推送到 <code>origin/merge-to-main</code>。切换后 <code>scene-engine</code> 与 <code>ooder-pro</code> 都做了 clean compile + install，而不是只看 IDE 缓存。</p>
+
+  <h3>4.1 构建与依赖树验证</h3>
+  <table>
+    <thead><tr><th>检查</th><th>命令</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>适配模块</td><td><code>mvn -o -B -pl sdk-host-vfs-adapter -am -DskipTests install</code></td><td class="ok">BUILD SUCCESS（3 源文件）</td></tr>
+      <tr><td>引擎</td><td><code>mvn -o -B -pl scene-engine -am -DskipTests clean compile</code></td><td class="ok">BUILD SUCCESS（1299 源文件）</td></tr>
+      <tr><td>ChatNext</td><td><code>mvn -o -B -pl ooder-pro -am -DskipTests clean compile</code></td><td class="ok">BUILD SUCCESS（45 模块）</td></tr>
+      <tr><td>安装</td><td><code>mvn -o -B -pl ooder-pro -am -DskipTests install</code></td><td class="ok">BUILD SUCCESS</td></tr>
+      <tr><td>依赖树</td><td><code>mvn -o -B -pl ooder-pro -am dependency:tree -Dverbose</code></td><td class="ok">CE 构件全部 <code>5.1.0-ce</code>，无 5.0.x 残留</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 实测截图（ChatNext 5.1 真实会话）</h3>
+  <p>以下截图来自 2026-12-03 的 ChatNext 5.1 回归测试，展示 Architect 模式、设计器完整管线、审批流与订单管理页面生成；用于说明商业宿主的真实运行形态。2026-12-05 的坐标切换以构建与依赖树验证，未在切换后重跑 UI 回归。</p>
+  <div class="gallery">
+    <figure><img src="../audit/screenshots/chatnext-5.1-designer-flow.png" alt="ChatNext 5.1 设计师完整管线 0/6"><figcaption>① 设计师完整管线 0/6：Architect 模式开始执行，任务流与推理过程可见</figcaption></figure>
+    <figure><img src="../audit/screenshots/chatnext-5.1-architect.png" alt="ChatNext 5.1 TreeGrid 与 Dialog 方案推理"><figcaption>② TreeGrid + Dialog 方案推理：任务归档、工具调用与修正过程</figcaption></figure>
+    <figure><img src="../audit/screenshots/chatnext-5.1-approval.png" alt="ChatNext 5.1 最终审批通过与并行任务归档"><figcaption>③ “最终审批”通过，流程继续执行；并行 4 个子任务归档</figcaption></figure>
+    <figure><img src="../audit/screenshots/chatnext-5.1-ordermgmt.png" alt="ChatNext 5.1 订单管理系统页面生成"><figcaption>④ 订单管理系统页面生成：TreeGrid + Dialog + Form 的组合方案</figcaption></figure>
+  </div>
+  <p>截图原件位于 <code>ce/audit/screenshots/chatnext-5.1-*.png</code>。</p>
+</section>
+
+<section id="test">
+  <h2>5. 测试与门禁证据</h2>
+  <table>
+    <thead><tr><th>项目</th><th>结果</th><th>关键证据</th></tr></thead>
+    <tbody>
+      <tr><td>镜像聚合构建</td><td class="ok">25 模块 BUILD SUCCESS</td><td><code>mvn -o -B -f .agent-dev/ce-mirror/pom.xml package</code></td></tr>
+      <tr><td>单元测试</td><td class="ok">236/236 PASS</td><td>0 failures / 0 errors；CE-FS 6 + HTTP 8 + SDK/SC 222</td></tr>
+      <tr><td>闭包门禁 P</td><td class="ok">PASS</td><td>所有 <code>net.ooder</code> 依赖落在 Tier A 闭包内，<code>unresolved=0</code></td></tr>
+      <tr><td>镜像同步门禁 W</td><td class="ok">PASS</td><td>上游误入的 9 个商业文件已迁回主线并在 CE 回退</td></tr>
+      <tr><td>CE 本地 VFS</td><td class="ok">CRUD / CORS 通过</td><td>health / 写 / 读 / 列表 / 删除逐屏取证（§5 旧版截图保留在仓库）</td></tr>
+      <tr><td>Central 发布</td><td class="ok">PUBLISHED</td><td><code>repo1</code> 110/110</td></tr>
+      <tr><td>独立消费</td><td class="ok">SMOKE_OK</td><td>空仓库 9 jar，编译 + 运行</td></tr>
+      <tr><td>ChatNext 切换</td><td class="ok">clean compile + install</td><td>53 POM / 96 处 → <code>5.1.0-ce</code></td></tr>
+      <tr><td>GitHub 镜像</td><td class="bad">未推送</td><td>无 <code>github</code> remote，443 超时 / 重置；仅 Gitee</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.1 真实断点</h3>
+  <ul>
+    <li><strong>UI 回归未在切换后重跑</strong>：编译、安装、依赖树通过；截图是切换前的 ChatNext 5.1 回归证据。</li>
+    <li><strong>GitHub 未推送</strong>：当前以 Gitee <code>origin</code> 与 Central 为准。</li>
+    <li><strong>CE 仓 / npm 包未创建</strong>：Maven 坐标已发布，不等于前端 npm 包或独立 CE 仓已交付。</li>
+    <li><strong>八步运行时未执行</strong>：<code>ce-agent</code> / <code>ollama</code> 未就绪，<code>endpoints.json</code> 为空。</li>
+    <li><strong>非 CE 平台模块保持 5.0.0</strong>：未发布 <code>5.1.0-ce</code> 坐标，这是有意边界，不是遗漏。</li>
+  </ul>
+</section>
+
+<section id="try">
+  <h2>6. 复现命令</h2>
+  <pre><code># 1) 镜像 + Tier A 闭包 + 门禁
+node _tools/ce-mirror-build.mjs
+node _tools/ce-sync-gate.mjs --mirror=.agent-dev/ce-mirror
+
+# 2) 25 模块聚合测试（236 个用例）
+mvn -o -B -f .agent-dev/ce-mirror/pom.xml test
+
+# 3) 发布准备（幂等）+ 发布（必须在线）
+node _tools/ce-release-prepare.mjs
+mvn -B -s D:\maven\.m2\settings.xml -f .agent-dev/ce-mirror/pom.xml -Pcentral-release \
+  -Dgpg.skip=false -DskipTests -Dmaven.source.skip=false -Dmaven.javadoc.skip=false deploy
+
+# 4) 独立消费冒烟（全新空仓库）
+mvn -B -Dmaven.repo.local=.m2-fresh -f ce/smoke/consumer/pom.xml clean compile
+mvn -B -Dmaven.repo.local=.m2-fresh -f ce/smoke/consumer/pom.xml exec:java
+
+# 5) ChatNext 5.1 切换验证（商业工作区）
+mvn -o -B -pl sdk-host-vfs-adapter -am -DskipTests install
+mvn -o -B -pl scene-engine -am -DskipTests clean compile
+mvn -o -B -pl ooder-pro -am -DskipTests clean compile
+mvn -o -B -pl ooder-pro -am -DskipTests install
+mvn -o -B -pl ooder-pro -am dependency:tree -Dverbose</code></pre>
+  <p>完整审计文档：<code>ce\reports\ce-5.1-publish-and-consumption-report-20261205.md</code>。发布闭包：<code>ce/manifest/publish-closure.json</code>；门禁报告：<code>ce/reports/ce-sync-gate-mirror-report.json</code>。</p>
+</section>
+
+<section id="faq">
+  <h2>7. FAQ</h2>
+  <details><summary>现在能下载 Ooder 开源 5.1 吗？</summary><p>能。Maven 坐标 <code>net.ooder:*:5.1.0-ce</code> 已发布到 Central，25 个坐标全部可见；独立消费工程已验证可拉取、编译、运行。</p></details>
+  <details><summary>ChatNext 5.1 是“改用 CE 代码”了吗？</summary><p>不是把 CE 源码合回商业版。ChatNext 只是把 CE 构件的 Maven 坐标切到 <code>5.1.0-ce</code>，构建期消费同一批 Central 字节码；宿主、编排内核与行业插件仍在闭源侧。</p></details>
+  <details><summary>为什么新增 <code>sdk-host-vfs-adapter</code>？</summary><p>CE 的 <code>agent-sdk-core</code> 剔除了 <code>net.ooder.sdk.service.storage.vfs</code> 三件套，而闭源 <code>scene-engine</code> 仍在用。适配模块以相同 FQN 提供三个类，避免把 5.0.1 的 <code>agent-sdk-core</code> 拉回 classpath 造成版本混用。</p></details>
+  <details><summary>会不会出现同号不同内容？</summary><p>不会。CE 用 <code>5.1.0-ce</code> 隔离后缀；商业非 CE 平台模块保持 <code>5.0.0</code>，<code>scene-engine</code> 保持 <code>5.0.1</code>。依赖树已核对，ChatNext 侧 CE 构件全部是 <code>5.1.0-ce</code>。</p></details>
+  <details><summary>截图是切换后的 UI 回归吗？</summary><p>不是。截图来自 2026-12-03 的 ChatNext 5.1 回归测试；2026-12-05 的切换用 clean compile、install 与依赖树验证。切换后 UI 回归尚未重跑，文中已明确标注。</p></details>
+  <details><summary>GitHub 和 CE 独立仓呢？</summary><p>GitHub 未推送：无 <code>github</code> remote，且 443 连接超时 / 重置；当前以 Gitee 与 Central 为准。CE 独立仓与前端 npm 包尚未创建。</p></details>
+  <details><summary>7 个“无产品消费”的构件怎么办？</summary><p>保持发布但标注定位：starter / cli / mcp 属 SDK 自助能力，testkit 属测试替身，<code>vfs-ce-fs</code> / <code>vfs-standalone</code> 属 reference only，不作为 ChatNext 运行时依赖。</p></details>
+  <details><summary>许可证怎么定？</summary><p>SDK 与契约 MIT；<code>vfs-core</code> 与流程契约 Apache-2.0 + NOTICE。发布前需生成 CycloneDX SBOM 与 THIRD-PARTY-NOTICES，并处理 MySQL Connector 等 GPL 依赖。</p></details>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  本文结论来自 <code>ce/5.1</code> 与 <code>merge-to-main@085e4f77c2</code> 实测；未执行项已明确标注。来源：<a href="https://gitee.com/ooderCN/studio">gitee.com/ooderCN/studio</a> · Agent SDK <a href="https://github.com/oodercn/ooder-sdk">github.com/oodercn/ooder-sdk</a> · 官网 <a href="https://ooder.cn">ooder.cn</a>
+</div></footer>
+
+</body>
+</html>

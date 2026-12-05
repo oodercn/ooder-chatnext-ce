@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CLS 视图审计 · workflow</title>
+<style>
+  :root{--bg:#f6f8fa;--fg:#1f2328;--muted:#656d76;--line:#d0d7de;--accent:#0969da;--ok:#1a7f37;--warn:#9a6700;--err:#cf222e}
+  *{box-sizing:border-box}
+  body{margin:0;font:13px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg)}
+  header{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{font-size:15px;margin:0}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .wrap{display:grid;grid-template-columns:340px 1fr;gap:0;min-height:calc(100vh - 55px)}
+  .tree{background:#fff;border-right:1px solid var(--line);padding:10px 8px;overflow:auto;max-height:calc(100vh - 55px)}
+  .node{padding:3px 8px;border-radius:5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .node:hover{background:#eef2f6}
+  .node.sel{background:#ddf4ff;color:var(--accent);font-weight:600}
+  .key{color:var(--muted);font-size:11px}
+  main{padding:16px 20px;overflow:auto}
+  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+  .card h3{margin:0 0 10px;font-size:13px}
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;width:170px}
+  code,pre{font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+  pre{background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto;max-height:220px}
+  .grid{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .grid table{font-size:12.5px}
+  .grid thead th{background:#f6f8fa;color:var(--fg);font-weight:600;border-bottom:1px solid var(--line);width:auto}
+  .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;border:1px solid transparent}
+  .b-run{background:#dafbe1;color:#1a7f37;border-color:#aceebb}
+  .b-pend{background:#fff8c5;color:#9a6700;border-color:#f0e08a}
+  .b-done{background:#eaeef2;color:#57606a;border-color:#d0d7de}
+  .b-term{background:#ffebe9;color:#cf222e;border-color:#ffcecb}
+  .empty{padding:26px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>CLS 视图审计</h1>
+  <span class="tag" id="src">loading…</span>
+  <span class="tag" id="stat"></span>
+</header>
+<div class="wrap">
+  <div class="tree" id="tree"></div>
+  <main>
+    <section class="card">
+      <h3>组件结构（由 .cls 反解）</h3>
+      <div class="grid"><table>
+        <thead><tr><th>层级</th><th>组件 key</th><th>alias</th><th>关键属性</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <h3>节点属性</h3>
+      <table><tbody id="props"><tr><td colspan="2" class="empty">点击左侧节点查看属性</td></tr></tbody></table>
+    </section>
+    <section class="card">
+      <h3>数据快照（模拟 TreeGrid 渲染）</h3>
+      <div class="grid"><table>
+        <thead><tr><th>实例ID</th><th>标题</th><th>流程定义</th><th>状态</th></tr></thead>
+        <tbody id="demo"></tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+<script>
+const CLS = '/ws/workflow/src/main/resources/view/net.ooder.workflow.view.worklist.ListInstancesV2.cls';
+const rows = [];
+function walk(n, depth, parent){
+  if(!n) return;
+  rows.push({depth, key:n.key||'', alias:n.alias||'', props:n.properties||{}, parent});
+  (n.children||[]).forEach(c=>walk(c, depth+1, n.alias||''));
+}
+
+fetch(CLS, {cache:'no-store'}).then(r=>r.text()).then(t=>{
+  let root;
+  try { root = JSON.parse(t); } catch(e){ document.getElementById('src').textContent='parse error'; return; }
+  document.getElementById('src').textContent = 'source: ListInstancesV2.cls';
+  document.getElementById('stat').textContent = 'bytes=' + t.length;
+  walk(root, 0, '');
+  // 行
+  const tb = document.getElementById('rows');
+  rows.forEach((r,i)=>{
+    const tr = document.createElement('tr');
+    const brief = Object.keys(r.props).slice(0,4).map(k=>k+'='+JSON.stringify(r.props[k])).join(' · ').slice(0,90);
+    tr.innerHTML = '<td>'+(r.depth? '└'.repeat(1)+' ':'')+r.depth+'</td><td><code>'+(r.key||'-')+'</code></td>'
+                 + '<td>'+(r.alias||'-')+'</td><td class="key">'+brief+'</td>';
+    tb.appendChild(tr);
+  });
+  // 树
+  const tree = document.getElementById('tree');
+  rows.forEach((r,i)=>{
+    const d = document.createElement('div');
+    d.className = 'node'; d.style.paddingLeft = (8 + r.depth*12) + 'px';
+    d.innerHTML = (r.alias||r.key||'-') + ' <span class="key">'+(r.key||'')+'</span>';
+    d.onclick = ()=>{
+      document.querySelectorAll('.node').forEach(x=>x.classList.remove('sel'));
+      d.classList.add('sel');
+      const pb = document.getElementById('props'); pb.innerHTML='';
+      const ent = Object.entries(r.props);
+      if(!ent.length){ pb.innerHTML = '<tr><td colspan="2" class="empty">该节点无属性</td></tr>'; return; }
+      ent.slice(0,24).forEach(([k,v])=>{
+        const tr=document.createElement('tr');
+        const val = typeof v==='object' ? JSON.stringify(v).slice(0,300) : String(v);
+        tr.innerHTML = '<th>'+k+'</th><td><code>'+val+'</code></td>';
+        pb.appendChild(tr);
+      });
+    };
+    tree.appendChild(d);
+    // 自动选中 TreeGrid 节点，便于审计 columns
+    if((r.key||'').indexOf('TreeGrid') >= 0 && !window.__picked){ window.__picked = true; setTimeout(()=>d.click(), 50); }
+  });
+  // 空态优先（真实数据依赖 DSMTableProxy，尚未建模）
+  // 真实数据：优先走纯数据接口（已绕开 DSMTableProxy）
+  fetch('/api/workflow/worklist/list', {method:'POST', cache:'no-store'})
+    .then(r=>r.json())
+    .then(j=>{
+      const rows=(j&&j.data)||[]; setTimeout(()=>document.getElementById('demo').scrollIntoView({block:'center'}),120);
+      if(!rows.length){ throw new Error('empty'); }
+      db.innerHTML = rows.map(r=>'<tr><td><code>'+r.processInstId+'</code></td><td>'+r.title+'</td><td>'+r.processDefId+'</td><td><span class="badge b-'+(r.state==='RUNNING'?'run':r.state==='COMPLETED'?'done':'pend')+'">'+r.state+'</span></td></tr>').join('');
+    })
+    .catch(()=>{ db.innerHTML = '<tr><td colspan="4" class="empty">暂无数据</td></tr>'; });
+}).catch(e=>{
+  document.getElementById('src').textContent = 'load failed: ' + e;
+});
+</script>
+</body>
+</html>

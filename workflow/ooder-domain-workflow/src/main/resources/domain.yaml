@@ -1,0 +1,43 @@
+# BPM Demo domain · domain and authorization declaration (B layer)
+#
+# Schema aligned with ooder-domain-bpm/src/main/resources/domain.yaml:
+#   domain / kind / version / namespace / dataDomains / operations / baseline / agents
+# NOTE: do NOT add ad-hoc fields (e.g. name / desc / basePackage / modules / owner),
+#       the parser rejects unknown fields and the service fails to start.
+domain: workflow
+kind: professional
+version: "1.0"
+namespace: workflow
+
+dataDomains: [workflow]
+
+operations:
+  query: READ
+  start: WRITE
+  complete: WRITE
+  transfer: WRITE
+  routeback: WRITE
+  takeback: WRITE
+  jump: WRITE
+  assign: WRITE
+  design: WRITE
+
+baseline:
+  "rt:decision":
+    dataDomains: [workflow]
+    operations: [query]
+    scope: ALL
+  "rt:maintain":
+    dataDomains: [workflow]
+    operations: [query, start, complete, transfer, routeback, takeback, jump, assign, design]
+    scope: DEPT
+  "rt:assistant":
+    dataDomains: [workflow]
+    operations: [query, start, complete]
+    scope: PARTICIPATION
+  "pd:workflow":
+    dataDomains: [workflow]
+    operations: [query, start, complete, transfer, routeback, takeback, jump, assign]
+    scope: DEPT
+
+agents: {}

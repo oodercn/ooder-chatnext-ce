@@ -1,0 +1,31 @@
+roles:
+  - id: EMPLOYEE
+    name: Employee
+    actions:
+      - todo.view
+      - todo.create
+      - todo.accept
+      - todo.complete
+      - todo.transfer
+      - todo.routeback
+      - todo.takeback
+    fields:
+      - processInstId
+      - title
+      - state
+
+  - id: MANAGER
+    name: Manager
+    inherits:
+      - EMPLOYEE
+    actions:
+      - todo.jump
+      - todo.assign
+      - todo.approve
+    dataScope: DEPARTMENT
+
+  - id: OWNER
+    name: Owner
+    inherits:
+      - MANAGER
+    dataScope: ALL

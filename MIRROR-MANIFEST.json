@@ -1,0 +1,78 @@
+{
+  "sourceCommit": "a5028ff8d53128eae3f77c8b9000eaf7a3a890bf",
+  "whitelistModules": 33,
+  "filesCopied": 3172,
+  "filesChanged": 25,
+  "changedFilesSample": [
+    "agent-sdk/README.md",
+    "agent-sdk/docs/guides/QUICK_START.md",
+    "scene-bpm-contract/src/main/java/net/ooder/bpm/metadata/enums/ClassificationProfile.java",
+    "scene-bpm-contract/src/main/java/net/ooder/bpm/metadata/enums/ProcessClassification.java",
+    "ooder-domain-spi/src/main/java/net/ooder/domain/spi/artifact/ArtifactRegistryPort.java",
+    "ooder-domain-spi/src/main/java/net/ooder/domain/spi/authz/DataScope.java",
+    "ooder-domain-spi/src/main/java/net/ooder/domain/spi/dingtalk/DingTalkOpenPort.java",
+    "ooder-domain-spi/src/main/java/net/ooder/domain/spi/finance/FinanceAgentSpecPort.java",
+    "ooder-domain-spi/src/main/java/net/ooder/domain/spi/ledger/FlowAttachmentLedgerPort.java",
+    "ooder-domain-spi/src/main/java/net/ooder/domain/spi/notify/DingTalkNoticePort.java",
+    "ooder-domain-spi/src/main/java/net/ooder/domain/spi/resource/BusinessResourceLoader.java",
+    "vfs-core/pom.xml",
+    "shared/chatnext-shared/ui/MessageList.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/App.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/Boot.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/core/Copy.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/core/HumanStore.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/plugins/finance/CompanyPicker.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/plugins/finance/ConfigPanel.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/ui/AttachmentBar.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/ui/ConfirmBar.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/ui/MessageList.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/ui/ScenePicker.js",
+    "ooder-pro/src/main/resources/static/shared/chatnext-base/ui/Welcome.js",
+    "pom.xml"
+  ],
+  "ruleHits": {
+    "W1": 3,
+    "W2": 41,
+    "W3": 15,
+    "W4": 38,
+    "L1": 1,
+    "V1": 7,
+    "V2": 1
+  },
+  "subsetModules": [
+    {
+      "id": "tiny-driver",
+      "from": "scene-engine/src/main/java/net/ooder/scene/driver/tiny",
+      "to": "drivers/tiny/src/main/java/net/ooder/scene/driver/tiny",
+      "files": 4
+    },
+    {
+      "id": "workflow-adapter",
+      "from": "scene-adapter-workflow",
+      "to": "drivers/workflow",
+      "files": 19
+    },
+    {
+      "id": "chatnext-min",
+      "from": "ooder-pro/src/main/resources/static/shared/chatnext-base",
+      "to": "chatnext-min/src",
+      "files": 72
+    }
+  ],
+  "closure": {
+    "ceVersion": "5.1.0-ce",
+    "parents": 5,
+    "modules": 20,
+    "rewritten": 24,
+    "excludedSkipped": 3,
+    "excludedPruned": 0,
+    "unresolved": 0
+  },
+  "unusedRuleIds": [],
+  "staleFiles": [
+    "ooder-pro/src/main/resources/static/ood/js/MobileSchema.js",
+    "ooder-pro/src/main/resources/static/RAD/ActionsEditor/ActionConfigEnums.js"
+  ],
+  "staleFileCount": 2,
+  "note": "仅复制白名单内文本文件（最大 2MB）；binary/大文件未纳入 CE 镜像。"
+}

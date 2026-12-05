@@ -1,0 +1,153 @@
+{
+  "definitionId": "bpm-demo-leave",
+  "name": "Demo leave request",
+  "description": "Demo：申请 → 审批 → 归档；审批拒绝时退回申请。",
+  "classification": "workflow",
+  "domain": "workflow",
+  "workMode": "business",
+  "version": "1.0",
+  "sceneId": "bpm-demo-leave",
+  "formId": "workflow-leave-form",
+  "activities": [
+    {
+      "activityId": "start",
+      "displayName": "开始",
+      "type": "START",
+      "order": 0,
+      "noMatchPolicy": "SKIP",
+      "config": {},
+      "splitMode": "XOR",
+      "joinMode": "XOR"
+    },
+    {
+      "activityId": "apply",
+      "activityDefId": "bpm-demo-leave__apply",
+      "displayName": "申请",
+      "description": "员工提交请假申请",
+      "type": "HUMAN",
+      "order": 100,
+      "humanMode": "FORM",
+      "skillId": "human_confirm",
+      "noMatchPolicy": "RETRY",
+      "producedOutputs": [
+        "leaveRequest"
+      ],
+      "config": {
+        "domainRole": "EMPLOYEE",
+        "performers": [
+          "EMPLOYEE",
+          "admin"
+        ],
+        "tags": "workflow,leave",
+        "formRef": "workflow-leave-form"
+      },
+      "displayAnnotation": {
+        "showInPlan": true,
+        "stepLabel": "申请",
+        "isHuman": true,
+        "humanMode": "FORM",
+        "icon": "ri-file-edit-line",
+        "classification": "workflow"
+      },
+      "splitMode": "XOR",
+      "joinMode": "XOR"
+    },
+    {
+      "activityId": "approve",
+      "activityDefId": "bpm-demo-leave__approve",
+      "displayName": "经理审批",
+      "description": "经理审批；通过进入归档，拒绝退回申请",
+      "type": "HUMAN",
+      "order": 200,
+      "humanMode": "APPROVAL",
+      "skillId": "human_confirm",
+      "noMatchPolicy": "RETRY",
+      "producedOutputs": [
+        "approvalDecision"
+      ],
+      "config": {
+        "domainRole": "MANAGER",
+        "performers": [
+          "MANAGER",
+          "admin"
+        ],
+        "tags": "workflow,leave,approval",
+        "formRef": "workflow-leave-form"
+      },
+      "displayAnnotation": {
+        "showInPlan": true,
+        "stepLabel": "经理审批",
+        "isHuman": true,
+        "humanMode": "APPROVAL",
+        "icon": "ri-user-star-line",
+        "classification": "workflow"
+      },
+      "splitMode": "XOR",
+      "joinMode": "XOR"
+    },
+    {
+      "activityId": "archive",
+      "activityDefId": "bpm-demo-leave__archive",
+      "displayName": "归档",
+      "type": "END",
+      "order": 999,
+      "noMatchPolicy": "SKIP",
+      "config": {},
+      "displayAnnotation": {
+        "showInPlan": false,
+        "stepLabel": "归档",
+        "icon": "ri-archive-line",
+        "classification": "workflow"
+      },
+      "splitMode": "XOR",
+      "joinMode": "XOR"
+    }
+  ],
+  "transitions": [
+    {
+      "transitionId": "t_start_to_apply",
+      "sourceId": "start",
+      "targetId": "apply",
+      "direction": "FORWARD",
+      "priority": 999
+    },
+    {
+      "transitionId": "t_apply_to_approve",
+      "sourceId": "apply",
+      "targetId": "approve",
+      "direction": "FORWARD",
+      "priority": 999
+    },
+    {
+      "transitionId": "t_approve_to_archive",
+      "sourceId": "approve",
+      "targetId": "archive",
+      "condition": "APPROVED",
+      "direction": "FORWARD",
+      "priority": 999,
+      "label": "通过"
+    },
+    {
+      "transitionId": "t_approve_to_apply",
+      "sourceId": "approve",
+      "targetId": "apply",
+      "condition": "REJECTED",
+      "direction": "BACK",
+      "priority": 1000,
+      "label": "退回"
+    }
+  ],
+  "phases": [
+    {
+      "phaseId": "phase_interact",
+      "displayName": "申请与审批",
+      "order": 1,
+      "classification": "INTERACT",
+      "startActivityId": "apply",
+      "icon": "ri-file-edit-line",
+      "autoAdvance": true,
+      "description": "申请 / 审批",
+      "phaseColor": "#4FC3F7"
+    }
+  ]
+}

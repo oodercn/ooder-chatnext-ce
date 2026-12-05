@@ -1,0 +1,20 @@
+{
+  "projectId": "workflow",
+  "name": "Workflow 视图工程",
+  "description": "workflow 组件工程（ooder-domain-workflow + ooder-biz-workflow）承载的数据工程；页面由 buildViewAll 产出",
+  "platform": false,
+  "domainPack": "ooder-domain-workflow",
+  "bizPack": "ooder-biz-workflow",
+  "_comment": "2026-10-29 波 3.6：移除顶层 pageVersionSpace / sourceRoot —— 前者与 pages.versionSpace 重复且不被 ProjectDescriptor 解析，后者是无消费者的历史字段。",
+  "flows": {
+    "declared": ["bpm-demo-leave"],
+    "extra": [],
+    "classification": ["workflow"]
+  },
+  "pages": {
+    "versionSpace": "versionspace/workflow/0",
+    "declared": []
+  },
+  "knowledge": [],
+  "templates": []
+}

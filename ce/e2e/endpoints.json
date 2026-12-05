@@ -1,0 +1,11 @@
+{
+  "_note": "八步运行时验收端点映射。CE 尚未部署，默认全部留空；部署后逐项填写并以 --url=<base> 运行。空值会被判 SKIP，不伪造通过。",
+  "1": { "path": "", "expect": "", "description": "三服务健康（ollama / ce-agent / vfs-standalone）" },
+  "2": { "path": "", "expect": "", "description": "SkillCard 注册与检索" },
+  "3": { "path": "", "expect": "", "description": "MCP 工具连接与调用" },
+  "4": { "path": "", "expect": "", "description": "Tiny 模型对话" },
+  "5": { "path": "", "expect": "", "description": "VFS 产物写入与回读" },
+  "6": { "path": "", "expect": "", "description": "A2A 跨 Agent 调用" },
+  "7": { "path": "", "expect": "", "description": "流程发起/待办/办理/流转" },
+  "8": { "path": "", "expect": "", "description": "chatnext-min 页面可见性" }
+}

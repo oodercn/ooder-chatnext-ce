@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "functionalVersion": "5.1.0",
+  "ceVersion": "5.1.0-ce",
+  "description": "CE 发布闭包：Tier A 依赖闭包完整、可直接发布；Tier B 因依赖未开源构件而阻断（附证据与解阻方向）；Tier C 只产出源码/前端产物。门禁 P 只允许 Tier A 进入镜像聚合工程。",
+  "parents": [
+    { "artifact": "net.ooder:ooder-platform", "path": "pom.xml", "license": "MIT" },
+    { "artifact": "net.ooder:agent-sdk", "path": "agent-sdk/pom.xml", "license": "MIT" },
+    { "artifact": "net.ooder:workflow", "path": "workflow/pom.xml", "license": "MIT" },
+    { "artifact": "net.ooder:ooder-sc-sdk", "path": "ooder-sc-sdk/pom.xml", "license": "MIT" },
+    { "artifact": "net.ooder:ooder-chatnext-ce", "path": "ce/pom.xml", "license": "MIT" }
+  ],
+  "tierA": {
+    "description": "依赖闭包完整：所有 net.ooder 依赖均在 Tier A 或 parents 内",
+    "aggregatorModules": [
+      "scene-bpm-contract",
+      "agent-sdk",
+      "ooder-sc-sdk",
+      "workflow",
+      "scene-spi",
+      "ooder-domain-spi",
+      "ooder-common/ooder-annotation",
+      "ce"
+    ],
+    "modules": [
+      { "id": "ooder-annotation", "path": "ooder-common/ooder-annotation", "artifact": "net.ooder:ooder-annotation", "license": "MIT" },
+      { "id": "scene-bpm-contract", "path": "scene-bpm-contract", "artifact": "net.ooder:scene-bpm-contract", "license": "MIT" },
+      { "id": "llm-sdk", "path": "agent-sdk/llm-sdk", "artifact": "net.ooder:llm-sdk", "license": "MIT" },
+      { "id": "agent-sdk-core", "path": "agent-sdk/agent-sdk-core", "artifact": "net.ooder:agent-sdk-core", "license": "MIT" },
+      { "id": "context-spi", "path": "agent-sdk/context-spi", "artifact": "net.ooder:context-spi", "license": "MIT" },
+      { "id": "agent-sdk-spring-boot-starter", "path": "agent-sdk/agent-sdk-spring-boot-starter", "artifact": "net.ooder:agent-sdk-spring-boot-starter", "license": "MIT" },
+      { "id": "agent-sdk-cli", "path": "agent-sdk/agent-sdk-cli", "artifact": "net.ooder:agent-sdk-cli", "license": "MIT" },
+      { "id": "agent-sdk-cli-starter", "path": "agent-sdk/agent-sdk-cli-starter", "artifact": "net.ooder:agent-sdk-cli-starter", "license": "MIT" },
+      { "id": "ooder-sc-spi", "path": "ooder-sc-sdk/ooder-sc-spi", "artifact": "net.ooder:ooder-sc-spi", "license": "MIT" },
+      { "id": "ooder-sc-client", "path": "ooder-sc-sdk/ooder-sc-client", "artifact": "net.ooder:ooder-sc-client", "license": "MIT" },
+      { "id": "ooder-sc-spring-boot-starter", "path": "ooder-sc-sdk/ooder-sc-spring-boot-starter", "artifact": "net.ooder:ooder-sc-spring-boot-starter", "license": "MIT" },
+      { "id": "ooder-sc-testkit", "path": "ooder-sc-sdk/ooder-sc-testkit", "artifact": "net.ooder:ooder-sc-testkit", "license": "MIT" },
+      { "id": "skills-framework", "path": "agent-sdk/skills-framework", "artifact": "net.ooder:skills-framework", "license": "MIT" },
+      { "id": "agent-sdk-mcp", "path": "agent-sdk/agent-sdk-mcp", "artifact": "net.ooder:agent-sdk-mcp", "license": "MIT" },
+      { "id": "skill-spi", "path": "agent-sdk/skill-spi", "artifact": "net.ooder:skill-spi", "license": "MIT" },
+      { "id": "scene-spi", "path": "scene-spi", "artifact": "net.ooder:scene-spi", "license": "MIT" },
+      { "id": "ooder-domain-spi", "path": "ooder-domain-spi", "artifact": "net.ooder:ooder-domain-spi", "license": "MIT" },
+      { "id": "ooder-domain-workflow", "path": "workflow/ooder-domain-workflow", "artifact": "net.ooder:ooder-domain-workflow", "license": "Apache-2.0" },
+      { "id": "vfs-ce-fs", "path": "ce/vfs/vfs-ce-fs", "artifact": "net.ooder:vfs-ce-fs", "license": "MIT" },
+      { "id": "vfs-standalone", "path": "ce/vfs/vfs-standalone", "artifact": "net.ooder:vfs-standalone", "license": "MIT" }
+    ]
+  },
+  "tierB": {
+    "description": "依赖未开源构件，暂不可发布；解阻后再提升为 Tier A",
+    "blocked": [
+      {
+        "artifact": "net.ooder:vfs-core",
+        "blockers": ["依赖 ooder-common-client、ooder-config、ooder-database、ooder-vfs-web（均未开源）"],
+        "next": "以 vfs-ce-fs 作为 CE 参考实现；生产 VFS 留在商业版"
+      },
+      {
+        "artifact": "net.ooder:scene-adapter-workflow",
+        "blockers": ["依赖 scene-engine（闭源编排内核）"],
+        "next": "只保留源码镜像，不发布构件；CE 使用 vfs-ce-fs + 最小流程契约"
+      }
+    ]
+  },
+  "tierC": {
+    "description": "无 Maven 构件，仅源码或前端产物",
+    "sourceOnly": [
+      { "id": "tiny-driver", "reason": "source-subset：drivers/tiny，无独立 POM；需要时生成 ooder-ce-tiny 模块" },
+      { "id": "chatnext-min", "reason": "npm 包 @ooder/chatnext-min" },
+      { "id": "chatnext-shared", "reason": "npm 包，无 POM" }
+    ]
+  },
+  "versionRules": {
+    "description": "镜像专用：把 Tier A 与 parents 的 POM 版本统一为 ceVersion，并裁剪不应进入 CE 的模块",
+    "pruneModules": [
+      { "path": "agent-sdk/pom.xml", "keep": ["skill-spi", "skills-framework", "agent-sdk-mcp", "llm-sdk", "agent-sdk-core", "context-spi", "agent-sdk-spring-boot-starter", "agent-sdk-cli", "agent-sdk-cli-starter"] },
+      { "path": "workflow/pom.xml", "keep": ["ooder-domain-workflow"] }
+    ],
+    "addDependencies": [
+      {
+        "path": "agent-sdk/llm-sdk/pom.xml",
+        "dependency": { "groupId": "net.ooder", "artifactId": "scene-bpm-contract", "version": "5.0.0" },
+        "reason": "WillExecutorImpl 使用 net.ooder.bpm.enums.ActivityStatus；原先由 ooder-workflow 传递，改为直接依赖最小契约"
+      },
+      {
+        "path": "agent-sdk/agent-sdk-core/pom.xml",
+        "dependency": { "groupId": "net.ooder", "artifactId": "scene-bpm-contract", "version": "5.0.0" },
+        "reason": "StoryOrchestratorImpl/CapabilityDistServiceImpl 使用 net.ooder.bpm.enums.ActivityStatus，显式声明避免 used-undeclared"
+      }
+    ],
+    "excludeSources": [
+      {
+        "path": "agent-sdk/agent-sdk-core/src/main/java/net/ooder/sdk/service/storage/vfs",
+        "reason": "VfsManager/VfsSyncService 直连 net.ooder.vfs.ct.*（ooder-vfs-web）与 net.ooder.vfs.FileInfo/Folder（ooder-common-client），均为未开源的生产 VFS；CE 策略为「生产 VFS 留商业版、宿主侧适配」，故该适配包不进 CE 构件",
+        "evidence": "CE 白名单模块内对 net.ooder.sdk.service.storage.vfs 的引用仅该包自身；唯一外部消费方是闭源的 scene-engine（discovery/flow 包，CE 不含）"
+      }
+    ],
+    "removeInheritedDependencies": [
+      {
+        "path": "agent-sdk/pom.xml",
+        "groupId": "net.ooder",
+        "artifactId": "ooder-workflow",
+        "reason": "agent-sdk 源码 0 处 import net.ooder.workflow；移除后 Tier A 子模块不再继承未开源构件"
+      },
+      {
+        "path": "workflow/pom.xml",
+        "groupId": "net.ooder",
+        "artifactId": "ooder-common-client",
+        "reason": "ooder-domain-workflow 源码仅 import net.ooder.annotation；该继承依赖来自未开源平台件"
+      },
+      {
+        "path": "workflow/pom.xml",
+        "groupId": "net.ooder",
+        "artifactId": "ouc-core",
+        "reason": "ooder-domain-workflow 源码无 OUC import；移除后闭包只依赖 ooder-annotation"
+      }
+    ]
+  }
+}

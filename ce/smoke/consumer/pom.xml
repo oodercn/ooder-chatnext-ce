@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 独立消费工程：不继承 ooder-platform / agent-sdk，只从 Maven Central 解析 5.1.0-ce -->
+    <groupId>net.ooder.smoke</groupId>
+    <artifactId>ce-consumer-smoke</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>CE 5.1 Consumer Smoke</name>
+    <description>Standalone consumer proving net.ooder:*:5.1.0-ce is usable from Maven Central</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+        <ce.version>5.1.0-ce</ce.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>agent-sdk-core</artifactId>
+            <version>${ce.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>llm-sdk</artifactId>
+            <version>${ce.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>skills-framework</artifactId>
+            <version>${ce.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>scene-spi</artifactId>
+            <version>${ce.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>context-spi</artifactId>
+            <version>${ce.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>scene-bpm-contract</artifactId>
+            <version>${ce.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-annotation</artifactId>
+            <version>${ce.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.3</version>
+                <configuration>
+                    <mainClass>net.ooder.smoke.CeConsumerSmoke</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,25 @@
+# 发布清单声明（release/bundles.yaml）—— workflow 工程
+#
+# 定位：运维面配置（当前无程序读取方，运行时对账请用 -Dooder.biz.expected-jars）。
+#   运行期启动自检（BizAutoLoadReporter / BizJarSelfCheck）按此核对，差异进报告。
+version: "1.0"
+domain: workflow
+
+bundles:
+  - artifact: ooder-domain-workflow-1.0.j11.jar
+    layer: B
+    path: lib/domain
+    order: 30
+    required: true
+    notes: >-
+      B 层：@Aggregation 契约（WorkListAPI）+ 行模型 + domain/module/dicts/authz
+      + flow-decl/bpm-demo-leave/definition.json + META-INF/ooder/project.json。
+      禁止依赖 ouc-core / ooder-codegen-*。
+
+  - artifact: ooder-biz-workflow-1.0.j11.jar
+    layer: C
+    path: lib/biz
+    order: 40
+    required: true
+    notes: >-
+      C 层：WorkListAPIImpl + 视图类自注册（装配例外，职责本属 A；见 V3 §7 V2）。

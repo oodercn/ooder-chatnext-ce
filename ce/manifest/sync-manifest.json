@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "targetVersion": "5.1.0",
+  "baseRef": "main",
+  "baseCommit": "1e23636d79f8c6c408be047f72a5b67d5159c2f6",
+  "sourceCommit": "2e4c400891d633d6f8cb9902ced859f295d37141",
+  "generatedAt": "2026-12-03T11:14:48.732Z",
+  "modules": [
+    {
+      "id": "agent-sdk-readme",
+      "path": "agent-sdk/README.md",
+      "artifact": null,
+      "license": "MIT",
+      "mode": "doc-only",
+      "dest": null,
+      "treeHash": "dfa396cd19884d04fd07875a446d88faa0e738da",
+      "trackedFiles": 1
+    },
+    {
+      "id": "agent-sdk-docs",
+      "path": "agent-sdk/docs",
+      "artifact": null,
+      "license": "MIT",
+      "mode": "doc-only",
+      "dest": null,
+      "treeHash": "6872ba42fe0b189402af01dbb5f702d9eb6d16c0",
+      "trackedFiles": 19
+    },
+    {
+      "id": "agent-sdk-core",
+      "path": "agent-sdk/agent-sdk-core",
+      "artifact": "net.ooder:agent-sdk-core",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "b20cceca6940df90e8732b190591b12a59270ac8",
+      "trackedFiles": 881
+    },
+    {
+      "id": "agent-sdk-spring-boot-starter",
+      "path": "agent-sdk/agent-sdk-spring-boot-starter",
+      "artifact": "net.ooder:agent-sdk-spring-boot-starter",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "cb22db65eee07f6daaa5459774b6faf9594043dd",
+      "trackedFiles": 4
+    },
+    {
+      "id": "agent-sdk-cli",
+      "path": "agent-sdk/agent-sdk-cli",
+      "artifact": "net.ooder:agent-sdk-cli",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "5903385db6791f53572ee1aee148012d55b01aac",
+      "trackedFiles": 67
+    },
+    {
+      "id": "agent-sdk-cli-starter",
+      "path": "agent-sdk/agent-sdk-cli-starter",
+      "artifact": "net.ooder:agent-sdk-cli-starter",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "2e71e0dddc2b4ddc2d41000952d51dd5cab97eaf",
+      "trackedFiles": 5
+    },
+    {
+      "id": "agent-sdk-mcp",
+      "path": "agent-sdk/agent-sdk-mcp",
+      "artifact": "net.ooder:agent-sdk-mcp",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "d0765d4345feea61b6e1783e190e4d192a8345ad",
+      "trackedFiles": 10
+    },
+    {
+      "id": "llm-sdk",
+      "path": "agent-sdk/llm-sdk",
+      "artifact": "net.ooder:llm-sdk",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "4bf2cb210710c7a5af1296aa4310ab0af94af980",
+      "trackedFiles": 249
+    },
+    {
+      "id": "skill-spi",
+      "path": "agent-sdk/skill-spi",
+      "artifact": "net.ooder:skill-spi",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "4eed7b94ece951891cf187f94de4be076faeceea",
+      "trackedFiles": 8
+    },
+    {
+      "id": "context-spi",
+      "path": "agent-sdk/context-spi",
+      "artifact": "net.ooder:context-spi",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "d899e4ae043237e43bbb077f10c93c6133eb48a6",
+      "trackedFiles": 57
+    },
+    {
+      "id": "skills-framework",
+      "path": "agent-sdk/skills-framework",
+      "artifact": "net.ooder:skills-framework",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "626f42f8814ed7bbe3f53e78ed08c86c2ea1536b",
+      "trackedFiles": 213
+    },
+    {
+      "id": "scene-spi",
+      "path": "scene-spi",
+      "artifact": "net.ooder:scene-spi",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "fcd2939c9d4061a4589bc930c8d29df631e18f8e",
+      "trackedFiles": 19
+    },
+    {
+      "id": "scene-bpm-contract",
+      "path": "scene-bpm-contract",
+      "artifact": "net.ooder:scene-bpm-contract",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "ed64a1a918c5059f412dde66f1eb896938533f09",
+      "trackedFiles": 147
+    },
+    {
+      "id": "ooder-sc-sdk",
+      "path": "ooder-sc-sdk",
+      "artifact": "net.ooder:ooder-sc-sdk",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "b31df08918fad5a5bbdd6d3eabe59ff77797e056",
+      "trackedFiles": 91
+    },
+    {
+      "id": "ooder-domain-spi",
+      "path": "ooder-domain-spi",
+      "artifact": "net.ooder:ooder-domain-spi",
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "2cd7d6ce3c74cda77a36c2bae6ef207c32b7895e",
+      "trackedFiles": 73
+    },
+    {
+      "id": "ooder-domain-workflow",
+      "path": "workflow/ooder-domain-workflow",
+      "artifact": "net.ooder:ooder-domain-workflow",
+      "license": "Apache-2.0",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "07d86f26834151926f57755fbc5195345c1e9a49",
+      "trackedFiles": 29
+    },
+    {
+      "id": "vfs-core",
+      "path": "vfs-core",
+      "artifact": "net.ooder:vfs-core",
+      "license": "Apache-2.0",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "1523187ab72ecacff27349b08ed429acafeb183b",
+      "trackedFiles": 134
+    },
+    {
+      "id": "chatnext-shared",
+      "path": "shared/chatnext-shared",
+      "artifact": null,
+      "license": "MIT",
+      "mode": "full",
+      "dest": null,
+      "treeHash": "abb47469c65833180f82d24bc589436ab174620f",
+      "trackedFiles": 19
+    },
+    {
+      "id": "tiny-driver",
+      "path": "scene-engine/src/main/java/net/ooder/scene/driver/tiny",
+      "artifact": "net.ooder:ooder-ce-tiny",
+      "license": "MIT",
+      "mode": "source-subset",
+      "dest": "drivers/tiny/src/main/java/net/ooder/scene/driver/tiny",
+      "treeHash": "edbf4fca1517ba4361f04ce9db830b73c7e8fd52",
+      "trackedFiles": 4
+    },
+    {
+      "id": "workflow-adapter",
+      "path": "scene-adapter-workflow",
+      "artifact": "net.ooder:ooder-ce-workflow",
+      "license": "MIT",
+      "mode": "source-subset",
+      "dest": "drivers/workflow",
+      "treeHash": "86c6af0b9f66e18067852dad9087a2a181013f31",
+      "trackedFiles": 19
+    },
+    {
+      "id": "chatnext-min",
+      "path": "ooder-pro/src/main/resources/static/shared/chatnext-base",
+      "artifact": "@ooder/chatnext-min",
+      "license": "MIT",
+      "mode": "source-subset",
+      "dest": "chatnext-min/src",
+      "treeHash": "a74687a0c0acd7518edbc153495a462ca6d65a74",
+      "trackedFiles": 74
+    }
+  ]
+}

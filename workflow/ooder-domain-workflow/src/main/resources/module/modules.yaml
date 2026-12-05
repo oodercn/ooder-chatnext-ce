@@ -1,0 +1,29 @@
+modules:
+  - id: worklist
+    name: Work list
+    package: net.ooder.workflow.domain.worklist
+    apiImpl: net.ooder.workflow.view.worklist.WorkListServiceImpl
+    visible: true
+    order: 10
+    domain: workflow
+    depends: []
+
+  - id: form
+    name: Perform form
+    package: net.ooder.workflow.domain.form
+    apiImpl: net.ooder.workflow.view.form.ProcessFormController
+    visible: true
+    order: 20
+    domain: workflow
+    depends:
+      - worklist
+
+  - id: routeto
+    name: Route to
+    package: net.ooder.workflow.domain.routeto
+    apiImpl: net.ooder.workflow.view.routeto.RouteToController
+    visible: true
+    order: 30
+    domain: workflow
+    depends:
+      - worklist

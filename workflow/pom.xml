@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>net.ooder</groupId>
+    <artifactId>workflow</artifactId>
+    <name>workflow</name>
+    <version>5.1.0-ce</version>
+    <packaging>pom</packaging>
+    <description>OODER Workflow domain contracts (CE publish closure)</description>
+    <url>https://github.com/oodercn/ooder-chatnext-ce</url>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <name>IhyTdX</name>
+            <email>18683731@qq.com</email>
+            <organization>ooder</organization>
+            <organizationUrl>https://ooder.cn</organizationUrl>
+        </developer>
+    </developers>
+    <scm>
+        <url>https://github.com/oodercn/ooder-chatnext-ce</url>
+        <connection>scm:git:https://github.com/oodercn/ooder-chatnext-ce.git</connection>
+        <developerConnection>scm:git:https://github.com/oodercn/ooder-chatnext-ce.git</developerConnection>
+    </scm>
+    <modules>
+        <module>ooder-domain-workflow</module>
+    </modules>
+
+    <!-- 沙箱化（2026-10-29）：workflow 作为自包含父 POM，不依赖仓库根聚合器 ooder-platform -->
+    <properties>
+        <gpg.skip>true</gpg.skip>
+        <maven.source.skip>true</maven.source.skip>
+        <maven.javadoc.skip>true</maven.javadoc.skip>
+        <!-- 2026-11-06（L0）：编译基线与平台一致（JDK 25）。原为 11，会产出 class 主版本 55。 -->
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
+        <!-- 构建期断言用的「事实常量」：JDK 25 ⇒ class 主版本 69。
+             它不是注释，而是被 package 阶段断言读取并比对的值；改基线必须同时改这里，
+             否则构建直接失败（见下方 assert-class-major 执行）。 -->
+        <ooder.class.major>69</ooder.class.major>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring.boot.version>2.7.18</spring.boot.version>
+        <spring.version>5.3.31</spring.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>net.ooder</groupId>
+                <artifactId>ooder-annotation</artifactId>
+                <version>5.1.0-ce</version>
+            </dependency>
+            
+            
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot</artifactId>
+                <version>${spring.boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-web</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 统一编译基线：显式钉插件版本，避免老 Maven 默认 3.1 在离线仓库缺依赖。
+         -parameters 是注解链（@RequestMapping 参数名 → 页面契约）的必要条件。 -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <release>25</release>
+                        <parameters>true</parameters>
+                        <encoding>UTF-8</encoding>
+                    </configuration>
+                </plugin>
+                <!-- 2026-11-06（L0）：构建期断言 —— 「名」与「实」必须一致。
+                     实：打包后 class 的字节码主版本；
+                     名：上面的 ooder.class.major 常量（JDK 25 ⇒ 69）。
+                     两者不符直接 fail，避免再出现「注释写 25、实际编出 55」的事实脱钩。
+                     只在两个 jar 子模块声明（父 POM 无 class，不参与断言）。
+                     ant 依赖显式钉 1.10.14：antrun 3.1.0 默认 1.10.12，本地仓库没有。 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-antrun-plugin</artifactId>
+                    <version>3.1.0</version>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.apache.ant</groupId>
+                            <artifactId>ant</artifactId>
+                            <version>1.10.14</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.apache.ant</groupId>
+                            <artifactId>ant-launcher</artifactId>
+                            <version>1.10.14</version>
+                        </dependency>
+                    </dependencies>
+                    <executions>
+                        <execution>
+                            <id>assert-class-major</id>
+                            <phase>package</phase>
+                            <goals>
+                                <goal>run</goal>
+                            </goals>
+                            <configuration>
+                                <target>
+                                    <fail message="编译基线不一致：maven.compiler.release=${maven.compiler.release}，要求 25">
+                                        <condition>
+                                            <not>
+                                                <equals arg1="${maven.compiler.release}" arg2="25"/>
+                                            </not>
+                                        </condition>
+                                    </fail>
+                                    <first id="assertFirstClass">
+                                        <fileset dir="${project.build.outputDirectory}"
+                                                 includes="**/*.class"
+                                                 excludes="**/module-info.class"/>
+                                    </first>
+                                    <pathconvert property="assertClassFile" refid="assertFirstClass"/>
+                                    <fail message="未找到可校验的 class：${project.build.outputDirectory}">
+                                        <condition>
+                                            <not>
+                                                <isset property="assertClassFile"/>
+                                            </not>
+                                        </condition>
+                                    </fail>
+                                    <exec executable="${java.home}/bin/javap"
+                                          outputproperty="assertJavapOut"
+                                          failonerror="true">
+                                        <arg value="-v"/>
+                                        <arg value="${assertClassFile}"/>
+                                    </exec>
+                                    <condition property="assertMajorOk">
+                                        <contains string="${assertJavapOut}"
+                                                  substring="major version: ${ooder.class.major}"/>
+                                    </condition>
+                                    <fail unless="assertMajorOk"
+                                          message="class 主版本与 ooder.class.major=${ooder.class.major} 不一致：${assertClassFile}"/>
+                                    <echo message="[assert-class-major] OK: ${assertClassFile} major=${ooder.class.major}"/>
+                                </target>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>3.3.1</version>
+                    <configuration><skipSource>${maven.source.skip}</skipSource></configuration>
+                    <executions><execution><id>attach-sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>3.11.2</version>
+                    <configuration>
+                        <skip>${maven.javadoc.skip}</skip>
+                        <doclint>none</doclint>
+                        <failOnError>false</failOnError>
+                    </configuration>
+                    <executions><execution><id>attach-javadocs</id><goals><goal>jar</goal></goals></execution></executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-gpg-plugin</artifactId>
+                    <version>3.2.4</version>
+                    <configuration><skip>${gpg.skip}</skip></configuration>
+                    <executions><execution><id>sign-artifacts</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.sonatype.central</groupId>
+                    <artifactId>central-publishing-maven-plugin</artifactId>
+                    <version>0.12.0</version>
+                    <extensions>true</extensions>
+                    <configuration>
+                        <publishingServerId>central</publishingServerId>
+                        <tokenAuth>true</tokenAuth>
+                        <autoPublish>true</autoPublish>
+                    </configuration>
+                </plugin>
+            </plugins>    </build>
+</project>

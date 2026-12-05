@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 继承 spring-boot-starter-parent（与 aiserver 一致），统一管理 spring-boot 版本 -->
+    <parent>
+        <groupId>net.ooder</groupId>
+        <artifactId>ooder-platform</artifactId>
+        <version>5.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>vfs-core</artifactId>
+    <packaging>jar</packaging>
+
+    <!-- CE 5.1：Apache-2.0（覆盖父 POM 的 MIT） -->
+    <licenses>
+        <license>
+            <name>The Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <!-- ★ 显式声明 net.ooder 坐标（父 spring-boot-starter-parent 会默认 org.springframework.boot / 2.7.18） -->
+    <groupId>net.ooder</groupId>
+    <version>5.0.0</version>
+
+    <name>vfs-core</name>
+    <description>VFS 核心模块（从 aiserver 聚合版解耦提取，net.ooder.vfs 核心实现）</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <ooder.version>5.0.0</ooder.version>
+        <sqlite.version>3.44.1.0</sqlite.version>
+        <fastjson2.version>2.0.47</fastjson2.version>
+    </properties>
+
+    <dependencies>
+        <!-- 共享底层（net.ooder.common.* + net.ooder.event.* 均在 ooder-common-client 内） -->
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-common-client</artifactId>
+            <version>${ooder.version}</version>
+        </dependency>
+        <!-- ★ T1.2：显式依赖技能中心客户端（SkillCenterNodeReporter，含 register 驻地字段 setter），
+             避免经 ooder-common-client 传递解析到陈旧类。 -->
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-sc-client</artifactId>
+            <version>${ooder.version}</version>
+        </dependency>
+        <!-- JDSException 等基础类所在模块 -->
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-annotation</artifactId>
+            <version>${ooder.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-config</artifactId>
+            <version>${ooder.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>net.ooder</groupId>
+                    <artifactId>ooder-common-all</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-database</artifactId>
+            <version>${ooder.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>net.ooder</groupId>
+                    <artifactId>ooder-common-all</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- VFS 事件发布（net.ooder.event.UnifiedEventBus 位于 ooder-common-client 内） -->
+        <!-- VFS Web 层（已独立模块，@RestController 在此） -->
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>ooder-vfs-web</artifactId>
+            <version>${ooder.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>net.ooder</groupId>
+                    <artifactId>ooder-common-all</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- VFS 额外依赖（从 aiserver 聚合版解耦时必须补齐） -->
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>skill-spi</artifactId>
+            <version>5.0.1</version>
+            <exclusions>
+                <exclusion><groupId>net.ooder</groupId><artifactId>ooder-common-all</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <!-- ★ 2026-10-17（B0-1）：删除 skills-framework / scene-engine 两条依赖。
+             依据：vfs-core 全部源码对 net.ooder.sdk.skills.* / net.ooder.scene.* 的 import = 0；
+             它们只是历史上随 aiserver 聚合包一起复制过来的声明，导致 VFS 两个部署包无谓拉入整个 AI 栈。 -->
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>agent-sdk-core</artifactId>
+            <version>5.0.1</version>
+            <exclusions>
+                <exclusion><groupId>net.ooder</groupId><artifactId>ooder-common-all</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.15.1</version>
+        </dependency>
+        <!-- 中文转拼音（VFS 路径处理 CnToSpell 依赖） -->
+        <dependency>
+            <groupId>com.belerweb</groupId>
+            <artifactId>pinyin4j</artifactId>
+            <version>2.5.1</version>
+        </dependency>
+
+        <!-- 数据存储 -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>${sqlite.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.33</version>
+        </dependency>
+        <!-- Redis（VFSStore 全面启用） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2</artifactId>
+            <version>${fastjson2.version}</version>
+        </dependency>
+        <!-- ★ 统一 JSON 栈: 提供 FastJsonHttpMessageConverter，替代 Spring 默认 Jackson 转换器
+             （项目规范: 领域对象一律使用 com.alibaba.fastjson2.annotation.JSONField） -->
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2-extension-spring5</artifactId>
+            <version>${fastjson2.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.14.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.44</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>vfs-core</finalName>
+        <plugins>
+            <!-- ★ 2026-09-03 源码物理拆分：net.ooder.vfs 实现已由 aiserver git mv 到本模块，
+                 build-helper add-source 已移除，VFS 实现单一 owner = vfs-core -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <parameters>true</parameters>
+                    <!-- web/listener 子包已在独立模块或 aiserver，排除避免重复编译 -->
+                    <excludes>
+                        <exclude>net/ooder/vfs/web/**</exclude>
+                        <exclude>net/ooder/vfs/listener/**</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <repositories>
+        <repository>
+            <id>aliyun</id>
+            <name>Aliyun Maven Repository</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+        </repository>
+    </repositories>
+</project>

@@ -1,0 +1,35 @@
+# CE 5.1 轻量部署（reference only）
+# 仅 vfs 服务是可真实启动的参考实现；full profile 的 ce-agent 需 CE 运行时构件，当前未就绪。
+name: ooder-chatnext-ce
+
+services:
+  vfs:
+    build:
+      context: ../vfs/vfs-standalone
+      dockerfile: Dockerfile
+    image: ooder/chatnext-ce-vfs:5.1.0-ce
+    environment:
+      JAVA_TOOL_OPTIONS: "-Dooder.ce.fs.path=/data/ce-fs -Dooder.ce.http.port=5341"
+    volumes:
+      - ./data/ce-fs:/data/ce-fs
+    ports:
+      - "${CE_FS_PORT:-5341}:5341"
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["full"]
+    ports:
+      - "11434:11434"
+
+  ce-agent:
+    image: ooder/chatnext-ce-agent:5.1.0-ce
+    profiles: ["full"]
+    depends_on:
+      - vfs
+      - ollama
+    environment:
+      OODER_CE_DRIVER: tiny
+      SKILL_CENTER_URL: "${SKILL_CENTER_URL:-}"
+    ports:
+      - "8080:8080"

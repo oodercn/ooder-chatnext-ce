@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>net.ooder</groupId>
+        <artifactId>ooder-chatnext-ce</artifactId>
+        <version>5.1.0-ce</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <!-- CE 独立坐标：5.1.0-ce，绝不覆盖内部 5.0.x / 5.1.0-SNAPSHOT -->
+    <groupId>net.ooder</groupId>
+    <artifactId>vfs-ce-fs</artifactId>
+    <version>5.1.0-ce</version>
+    <packaging>jar</packaging>
+
+    <name>vfs-ce-fs</name>
+    <description>CE 5.1 本地 FS 后端（reference only, not for production）— 只依赖 scene-spi</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+        <!-- 离线仓库实测可用：surefire 3.5.3 的 junit-platform provider + JUnit 5.9.3
+             （launcher 1.9.3 已在本地仓库；5.10.2 需要的 launcher 1.10.2 缺失）。
+             3.5.4 的 surefire provider 同样在离线仓库缺失，会阻断 mvn test。 -->
+        <surefire.version>3.5.3</surefire.version>
+        <junit.version>5.9.3</junit.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.ooder</groupId>
+            <artifactId>scene-spi</artifactId>
+            <version>5.1.0-ce</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.17</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <!-- 无 JUnit 依赖的手动冒烟入口，不计入 surefire 用例 -->
+                    <excludes>
+                        <exclude>**/CeFsBackendSmokeTest.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

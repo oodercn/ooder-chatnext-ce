@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "targetVersion": "5.1.0",
+  "baseRef": "main",
+  "syncMode": "mirror-by-commit",
+  "description": "CE 仓唯一允许同步的白名单。ci/ce-sync-gate.mjs 按此清单校验，越界即 FAIL。",
+  "forbiddenPackages": [
+    "net.ooder.scene.engine",
+    "net.ooder.a2ui"
+  ],
+  "businessWords": {
+    "hard": ["<redacted-in-public-snapshot>"],
+    "soft": ["凭证", "客户"]
+  },
+  "modules": [
+    { "id": "agent-sdk-readme", "path": "agent-sdk/README.md", "artifact": null, "license": "MIT", "mode": "doc-only" },
+    { "id": "agent-sdk-docs", "path": "agent-sdk/docs", "artifact": null, "license": "MIT", "mode": "doc-only" },
+    { "id": "agent-sdk-core", "path": "agent-sdk/agent-sdk-core", "artifact": "net.ooder:agent-sdk-core", "license": "MIT", "mode": "full" },
+    { "id": "agent-sdk-spring-boot-starter", "path": "agent-sdk/agent-sdk-spring-boot-starter", "artifact": "net.ooder:agent-sdk-spring-boot-starter", "license": "MIT", "mode": "full" },
+    { "id": "agent-sdk-cli", "path": "agent-sdk/agent-sdk-cli", "artifact": "net.ooder:agent-sdk-cli", "license": "MIT", "mode": "full" },
+    { "id": "agent-sdk-cli-starter", "path": "agent-sdk/agent-sdk-cli-starter", "artifact": "net.ooder:agent-sdk-cli-starter", "license": "MIT", "mode": "full" },
+    { "id": "agent-sdk-mcp", "path": "agent-sdk/agent-sdk-mcp", "artifact": "net.ooder:agent-sdk-mcp", "license": "MIT", "mode": "full" },
+    { "id": "llm-sdk", "path": "agent-sdk/llm-sdk", "artifact": "net.ooder:llm-sdk", "license": "MIT", "mode": "full" },
+    { "id": "skill-spi", "path": "agent-sdk/skill-spi", "artifact": "net.ooder:skill-spi", "license": "MIT", "mode": "full" },
+    { "id": "context-spi", "path": "agent-sdk/context-spi", "artifact": "net.ooder:context-spi", "license": "MIT", "mode": "full" },
+    { "id": "skills-framework", "path": "agent-sdk/skills-framework", "artifact": "net.ooder:skills-framework", "license": "MIT", "mode": "full" },
+    { "id": "scene-spi", "path": "scene-spi", "artifact": "net.ooder:scene-spi", "license": "MIT", "mode": "full" },
+    { "id": "scene-bpm-contract", "path": "scene-bpm-contract", "artifact": "net.ooder:scene-bpm-contract", "license": "MIT", "mode": "full" },
+    { "id": "ooder-sc-sdk", "path": "ooder-sc-sdk", "artifact": "net.ooder:ooder-sc-sdk", "license": "MIT", "mode": "full" },
+    { "id": "ooder-domain-spi", "path": "ooder-domain-spi", "artifact": "net.ooder:ooder-domain-spi", "license": "MIT", "mode": "full" },
+    { "id": "ooder-domain-workflow", "path": "workflow/ooder-domain-workflow", "artifact": "net.ooder:ooder-domain-workflow", "license": "Apache-2.0", "mode": "full" },
+    { "id": "vfs-core", "path": "vfs-core", "artifact": "net.ooder:vfs-core", "license": "Apache-2.0", "mode": "full" },
+    { "id": "chatnext-shared", "path": "shared/chatnext-shared", "artifact": null, "license": "MIT", "mode": "full" },
+    { "id": "tiny-driver", "path": "scene-engine/src/main/java/net/ooder/scene/driver/tiny", "artifact": "net.ooder:ooder-ce-tiny", "license": "MIT", "mode": "source-subset", "dest": "drivers/tiny/src/main/java/net/ooder/scene/driver/tiny" },
+    { "id": "workflow-adapter", "path": "scene-adapter-workflow", "artifact": "net.ooder:ooder-ce-workflow", "license": "MIT", "mode": "source-subset", "dest": "drivers/workflow" },
+    { "id": "chatnext-min", "path": "ooder-pro/src/main/resources/static/shared/chatnext-base", "artifact": "@ooder/chatnext-min", "license": "MIT", "mode": "source-subset", "dest": "chatnext-min/src" },
+    { "id": "ooder-annotation", "path": "ooder-common/ooder-annotation", "artifact": "net.ooder:ooder-annotation", "license": "MIT", "mode": "full" },
+    { "id": "ooder-sc-spi", "path": "ooder-sc-sdk/ooder-sc-spi", "artifact": "net.ooder:ooder-sc-spi", "license": "MIT", "mode": "full" },
+    { "id": "ooder-sc-client", "path": "ooder-sc-sdk/ooder-sc-client", "artifact": "net.ooder:ooder-sc-client", "license": "MIT", "mode": "full" },
+    { "id": "ooder-sc-spring-boot-starter", "path": "ooder-sc-sdk/ooder-sc-spring-boot-starter", "artifact": "net.ooder:ooder-sc-spring-boot-starter", "license": "MIT", "mode": "full" },
+    { "id": "ooder-sc-testkit", "path": "ooder-sc-sdk/ooder-sc-testkit", "artifact": "net.ooder:ooder-sc-testkit", "license": "MIT", "mode": "full" },
+    { "id": "platform-parent", "path": "pom.xml", "artifact": "net.ooder:ooder-platform", "license": "MIT", "mode": "file" },
+    { "id": "agent-sdk-parent", "path": "agent-sdk/pom.xml", "artifact": "net.ooder:agent-sdk", "license": "MIT", "mode": "file" },
+    { "id": "workflow-parent", "path": "workflow/pom.xml", "artifact": "net.ooder:workflow", "license": "MIT", "mode": "file" },
+    { "id": "ooder-sc-sdk-parent", "path": "ooder-sc-sdk/pom.xml", "artifact": "net.ooder:ooder-sc-sdk", "license": "MIT", "mode": "file" },
+    { "id": "ce-parent", "path": "ce/pom.xml", "artifact": "net.ooder:ooder-chatnext-ce", "license": "MIT", "mode": "file" },
+    { "id": "vfs-ce-fs", "path": "ce/vfs/vfs-ce-fs", "artifact": "net.ooder:vfs-ce-fs", "license": "MIT", "mode": "full" },
+    { "id": "vfs-standalone", "path": "ce/vfs/vfs-standalone", "artifact": "net.ooder:vfs-standalone", "license": "MIT", "mode": "full" }
+  ],
+  "knownGaps": [
+    {
+      "id": "VFS-CLOSURE",
+      "severity": "scaffold-ready",
+      "detail": "vfs-core 平台依赖闭包不可镜像；CE 仓已落 ce/vfs/vfs-ce-fs（只依赖 scene-spi:5.0.0 + slf4j-api:2.0.17），dependency:tree 实测仅两项，put/get/getAll/remove/clear 冒烟 6/6 PASS。但八步第 5 步运行时（真实 CE 部署）未执行，发布仍阻断。"
+    },
+    {
+      "id": "VERSION-DRIFT",
+      "severity": "resolved-in-mirror",
+      "detail": "内部根 POM=5.0.0 / README=3.0.1 / QUICK_START=2.3 均不改；镜像侧文档按 version-rules.json 统一为 5.1.0，POM 版本由 ce-mirror-build.mjs 统一为 5.1.0-ce（父版本、项目版本、net.ooder 依赖版本），门禁 V/P 在镜像模式判定、内部模式仅告警。"
+    },
+    {
+      "id": "PUBLISH-CLOSURE",
+      "severity": "resolved-in-mirror",
+      "detail": "Tier A 20 个构件 + 5 个父 POM 统一 5.1.0-ce；镜像聚合工程 25 模块 `mvn -o -B -f .agent-dev/ce-mirror/pom.xml -DskipTests package` BUILD SUCCESS，`test` 234/234；闭包门禁 P PASS（unresolved=0）。解阻路径：scene-bpm-contract 仅依赖 ooder-annotation（net.ooder.common 的 JDSException/CommonYesNoEnum/CommandEventEnums 已在该模块）；agent-sdk 父 POM 移除 ooder-workflow、llm-sdk 与 agent-sdk-core 显式依赖最小契约；context-spi 为纯 Java 自包含，starter/cli/cli-starter 仅依赖 Tier A 构件；VFS 直连适配包 net.ooder.sdk.service.storage.vfs（3 类，唯一消费方为闭源 scene-engine）按 excludeSources 不进 CE 构件。Tier B 仅剩 vfs-core 与 scene-adapter-workflow，见 ce/manifest/publish-closure.json。"
+    },
+    {
+      "id": "COORD-COLLISION",
+      "severity": "resolved-by-policy",
+      "detail": "CE 发布坐标改为 5.1.0-ce（功能版本仍 5.1.0），避开内部 agent-sdk-mcp=5.1.0-SNAPSHOT；规则见 ce/manifest/release-coordinates.json，门禁 C 实测 PASS，并告警内部同功能版本 SNAPSHOT。"
+    },
+    {
+      "id": "BIZ-LEAK",
+      "severity": "resolved-in-mirror",
+      "detail": "内部源码硬命中 86 处；CE 镜像构建时按 ce/patches/biz-leak/scrub-rules.json 做文案脱敏（W1-W4 共 96 次替换，L1 补 Apache-2.0），镜像门禁 FAIL=0（ce/reports/ce-sync-gate-mirror-report.json）。同步流程必须先建镜像再以 --mirror 过门禁；内部源码门禁 FAIL 属预期，禁止放宽词表。"
+    },
+    {
+      "id": "CENTRAL-RELEASE",
+      "severity": "resolved",
+      "detail": "Maven Central 已发布（2026-12-05）：deployment 4ca5634c-daef-40aa-8abc-f8541a478037，25 构件 / 50 组件、0 错误、状态 PUBLISHED；repo1 全量核对 110/110（pom/jar/sources/javadoc/asc）。签名根因为 GNUPGHOME 中 2026-02 遗留的 gnupg_spawn_agent_sentinel.lock / pubring.kbx.lock 导致 gpg-agent 无法启动；清理后私钥（实为无口令）签名成功。上传期间本机 DNS 故障，临时 hosts 映射 central.sonatype.com 后完成，发布后已移除。"
+    },
+    {
+      "id": "GITHUB-UNREACHABLE",
+      "severity": "blocked",
+      "detail": "GitHub 推送未完成：仓库只有 gitee origin，无 github remote；实测 github.com:443 连接超时/重置（ls-remote 三个仓库均失败）。CE 独立仓 ooder-chatnext-ce 尚未创建；网络与远端就绪后 git remote add github <url> && git push -u github ce/5.1。"
+    }
+  ]
+}

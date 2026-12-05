@@ -1,0 +1,26 @@
+dicts:
+  - id: bpm-inst-state
+    name: Process instance state
+    items:
+      - key: RUNNING
+        value: Running
+      - key: PENDING
+        value: Pending
+      - key: COMPLETED
+        value: Completed
+      - key: TERMINATED
+        value: Terminated
+
+  - id: bpm-action
+    name: BPM action
+    items:
+      - key: TRANSFER
+        value: Transfer
+      - key: ROUTEBACK
+        value: Route back
+      - key: TAKEBACK
+        value: Take back
+      - key: JUMP
+        value: Jump
+      - key: ASSIGN
+        value: Assign

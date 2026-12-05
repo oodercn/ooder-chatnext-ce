@@ -1,0 +1,1570 @@
+{
+  "version": "2.0",
+  "generatedAt": "2026-10-30T23:10:31.325Z",
+  "source": "static/shared/chatnext-base/{core/EventTypes.js,domains/*Domain.js} + _deploy/fa-sse-test-report.json",
+  "aliases": {
+    "flow_completed": "flow_complete",
+    "flow_paused_summary": "flow_paused"
+  },
+  "registry": {
+    "ackRequired": [
+      "human_confirm"
+    ],
+    "channels": {
+      "chat": [
+        "connected",
+        "complete",
+        "error",
+        "token",
+        "thinking",
+        "step",
+        "progress",
+        "tool_call"
+      ],
+      "flow": [
+        "infrastructure_check",
+        "infrastructure_repaired",
+        "flow_plan",
+        "flow_start",
+        "flow_route",
+        "flow_step",
+        "flow_complete",
+        "flow_completed",
+        "flow_failed",
+        "flow_paused",
+        "flow_paused_summary",
+        "flow_resumed",
+        "flow_archived",
+        "flow_terminated",
+        "flow_heartbeat",
+        "flow_artifact",
+        "flow_result_table",
+        "page_ready",
+        "phase_started",
+        "phase_paused",
+        "phase_advanced",
+        "phase_closed",
+        "phase_rolled_back",
+        "phase_summary",
+        "phase_snapshot",
+        "human_confirm",
+        "human_auto_passed",
+        "human_gate_invalidated",
+        "guard_escalation",
+        "flow_thinking",
+        "flow_tool_call",
+        "flow_tool_progress",
+        "flow_tool_output",
+        "cli_command",
+        "skill_match",
+        "skill_result",
+        "skill_orchestrate",
+        "skill_execution_plan",
+        "skill_progress",
+        "config_result",
+        "config_updated",
+        "tool_result",
+        "scene_switch",
+        "harness_plan",
+        "harness_step",
+        "harness_close_loop",
+        "harness_interrupt",
+        "harness_resume",
+        "docview_render",
+        "doc_command",
+        "tool_command",
+        "annotation_change",
+        "context_attachment",
+        "attachment_analysis",
+        "field_suggestion",
+        "file_progress",
+        "file_change",
+        "flow_designer_render",
+        "flow_designer_switch",
+        "bpm_process_refresh",
+        "flow_property_suggest"
+      ],
+      "conv": [
+        "a2a_record",
+        "a2a_message",
+        "a2a_failed",
+        "collab_request",
+        "im_shell_update",
+        "agent_message"
+      ],
+      "wb": [
+        "scene_event",
+        "sg_message",
+        "workbench.todo.created",
+        "workbench.todo.updated",
+        "workbench.todo.completed",
+        "workbench.todo.relay.received",
+        "workbench.todo.relay.completed",
+        "workbench.todo.relay.complete-back",
+        "workbench.todo.delegated.remote",
+        "workbench.collaboration.updated",
+        "workbench.collaboration.assigned",
+        "process_def_updated"
+      ]
+    }
+  },
+  "counts": {
+    "registered": 85,
+    "domainCovered": 84,
+    "observedEvents": 21,
+    "reportLoaded": true,
+    "unreferencedKeys": 33
+  },
+  "domains": {
+    "agent": [
+      "agent_message",
+      "a2a_record",
+      "a2a_message",
+      "a2a_failed",
+      "collab_request"
+    ],
+    "collab": [
+      "im_shell_update",
+      "collab_request"
+    ],
+    "conn": [
+      "connected",
+      "complete",
+      "error",
+      "infrastructure_check",
+      "infrastructure_repaired"
+    ],
+    "docctx": [
+      "complete",
+      "docview_render",
+      "doc_command",
+      "tool_command",
+      "annotation_change",
+      "context_attachment",
+      "attachment_analysis",
+      "field_suggestion",
+      "file_progress",
+      "file_change",
+      "flow_designer_render",
+      "flow_designer_switch",
+      "bpm_process_refresh",
+      "flow_property_suggest"
+    ],
+    "flow": [
+      "flow_plan",
+      "flow_start",
+      "flow_route",
+      "flow_step",
+      "flow_complete",
+      "flow_completed",
+      "flow_failed",
+      "flow_paused",
+      "flow_paused_summary",
+      "flow_resumed",
+      "flow_archived",
+      "flow_terminated",
+      "flow_heartbeat",
+      "flow_artifact",
+      "flow_result_table",
+      "page_ready"
+    ],
+    "human": [
+      "human_confirm",
+      "human_auto_passed",
+      "human_gate_invalidated",
+      "guard_escalation"
+    ],
+    "phase": [
+      "phase_started",
+      "phase_advanced",
+      "phase_paused",
+      "phase_closed",
+      "phase_rolled_back",
+      "phase_summary",
+      "phase_snapshot"
+    ],
+    "skill": [
+      "skill_match",
+      "skill_result",
+      "skill_orchestrate",
+      "skill_execution_plan",
+      "skill_progress",
+      "config_result",
+      "config_updated",
+      "tool_result",
+      "scene_switch",
+      "harness_plan",
+      "harness_step",
+      "harness_close_loop",
+      "harness_interrupt",
+      "harness_resume"
+    ],
+    "stream": [
+      "token",
+      "thinking",
+      "flow_thinking",
+      "step",
+      "progress"
+    ],
+    "tool": [
+      "tool_call",
+      "flow_tool_call",
+      "cli_command",
+      "flow_tool_progress",
+      "complete",
+      "flow_tool_output"
+    ],
+    "wb": [
+      "workbench.todo.created",
+      "workbench.todo.updated",
+      "workbench.todo.completed",
+      "workbench.todo.relay.received",
+      "workbench.todo.relay.completed",
+      "workbench.todo.relay.complete-back",
+      "workbench.todo.delegated.remote",
+      "scene_event",
+      "sg_message",
+      "workbench.collaboration.updated",
+      "workbench.collaboration.assigned"
+    ]
+  },
+  "types": [
+    {
+      "type": "connected",
+      "channel": "chat",
+      "domain": "conn",
+      "kind": "session",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "sessionId"
+      ]
+    },
+    {
+      "type": "complete",
+      "channel": "chat",
+      "domain": "conn",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "messageId",
+        "conversationId",
+        "summary",
+        "success",
+        "title",
+        "sceneId",
+        "metadata",
+        "content"
+      ]
+    },
+    {
+      "type": "error",
+      "channel": "chat",
+      "domain": "conn",
+      "kind": "error",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "infrastructure_check",
+      "channel": "flow",
+      "domain": "conn",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "infrastructure_repaired",
+      "channel": "flow",
+      "domain": "conn",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "token",
+      "channel": "chat",
+      "domain": "stream",
+      "kind": "stream",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "thinking",
+      "channel": "chat",
+      "domain": "stream",
+      "kind": "stream",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "detail",
+        "phase",
+        "progress"
+      ]
+    },
+    {
+      "type": "step",
+      "channel": "chat",
+      "domain": "stream",
+      "kind": "stream",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "type",
+        "text",
+        "progress",
+        "icon"
+      ]
+    },
+    {
+      "type": "progress",
+      "channel": "chat",
+      "domain": "stream",
+      "kind": "stream",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "phase",
+        "message",
+        "current",
+        "total",
+        "progress",
+        "processInstId"
+      ]
+    },
+    {
+      "type": "tool_call",
+      "channel": "chat",
+      "domain": "tool",
+      "kind": "tool",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_plan",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_start",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_route",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_step",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_complete",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_completed",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_failed",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_paused",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "status",
+        "message",
+        "timestamp",
+        "meta"
+      ]
+    },
+    {
+      "type": "flow_paused_summary",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_resumed",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "activityId",
+        "activityInstId",
+        "action",
+        "message",
+        "timestamp"
+      ]
+    },
+    {
+      "type": "flow_archived",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "status",
+        "message",
+        "timestamp",
+        "meta"
+      ]
+    },
+    {
+      "type": "flow_terminated",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_heartbeat",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "process",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_artifact",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "artifact",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "page_ready",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "artifact",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "project",
+        "pagePath",
+        "className",
+        "action"
+      ]
+    },
+    {
+      "type": "flow_result_table",
+      "channel": "flow",
+      "domain": "flow",
+      "kind": "artifact",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "phase_started",
+      "channel": "flow",
+      "domain": "phase",
+      "kind": "phase",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "phaseId",
+        "displayName",
+        "classification",
+        "order",
+        "icon",
+        "startActivityId",
+        "autoAdvance",
+        "timestamp",
+        "meta",
+        "fromPhaseId",
+        "toPhaseId",
+        "attempt"
+      ]
+    },
+    {
+      "type": "phase_paused",
+      "channel": "flow",
+      "domain": "phase",
+      "kind": "phase",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "phase_advanced",
+      "channel": "flow",
+      "domain": "phase",
+      "kind": "phase",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "phaseId",
+        "fromPhaseId",
+        "toPhaseId",
+        "displayName",
+        "classification",
+        "order",
+        "attempt",
+        "timestamp"
+      ]
+    },
+    {
+      "type": "phase_closed",
+      "channel": "flow",
+      "domain": "phase",
+      "kind": "phase",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "phaseId",
+        "phaseName",
+        "totalActivities",
+        "completedActivities",
+        "incompleteActivities",
+        "allClosed",
+        "incompleteActivityList",
+        "elapsedMs",
+        "timestamp"
+      ]
+    },
+    {
+      "type": "phase_rolled_back",
+      "channel": "flow",
+      "domain": "phase",
+      "kind": "phase",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "phaseId",
+        "fromPhaseId",
+        "toPhaseId",
+        "displayName",
+        "classification",
+        "order",
+        "attempt",
+        "timestamp"
+      ]
+    },
+    {
+      "type": "phase_summary",
+      "channel": "flow",
+      "domain": "phase",
+      "kind": "phase",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "phaseId",
+        "displayName",
+        "classification",
+        "icon",
+        "status",
+        "order",
+        "timestamp",
+        "artifacts",
+        "artifactCount",
+        "meta"
+      ]
+    },
+    {
+      "type": "phase_snapshot",
+      "channel": "flow",
+      "domain": "phase",
+      "kind": "phase",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "devLoopId",
+        "phaseId",
+        "fromPhaseId",
+        "toPhaseId",
+        "displayName",
+        "classification",
+        "order",
+        "attempt",
+        "maxAttempts",
+        "evidence",
+        "snapshot",
+        "timestamp"
+      ]
+    },
+    {
+      "type": "human_confirm",
+      "channel": "flow",
+      "domain": "human",
+      "kind": "human",
+      "quadrant": "A2P",
+      "ack": "REQUIRED",
+      "payloadKeys": [
+        "processInstanceId",
+        "activityId",
+        "activityInstId",
+        "timestamp",
+        "humanMode",
+        "uiType",
+        "message",
+        "activityDisplayName",
+        "availableOperations",
+        "operationPermissions",
+        "pendingOperation",
+        "confirmId",
+        "activityName",
+        "processInstId",
+        "type",
+        "phase",
+        "confirmType",
+        "options",
+        "meta",
+        "critical",
+        "redlineReason",
+        "timeout",
+        "fallbackStrategy",
+        "routeOptions",
+        "formSchema",
+        "formFields",
+        "requiredFields",
+        "approvers",
+        "approvalLevel",
+        "approvalActions",
+        "approvalTimeout",
+        "delegateTargets",
+        "delegateMode",
+        "delegateOptions",
+        "h2aConfig",
+        "withdrawEnabled"
+      ]
+    },
+    {
+      "type": "human_auto_passed",
+      "channel": "flow",
+      "domain": "human",
+      "kind": "human",
+      "quadrant": "A2P",
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "human_gate_invalidated",
+      "channel": "flow",
+      "domain": "human",
+      "kind": "human",
+      "quadrant": "A2P",
+      "ack": "NONE",
+      "payloadKeys": [
+        "confirmId",
+        "processInstId",
+        "activityId",
+        "options",
+        "humanMode",
+        "stale",
+        "actionsDisabled",
+        "staleReason",
+        "message",
+        "createdAt",
+        "invalidatedAt",
+        "elapsedMs",
+        "timestamp"
+      ]
+    },
+    {
+      "type": "guard_escalation",
+      "channel": "flow",
+      "domain": "human",
+      "kind": "human",
+      "quadrant": "A2P",
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "eventType",
+        "confirmId",
+        "humanMode",
+        "humanModeUiType",
+        "pendingOperation",
+        "availableOperations",
+        "operationPermissions",
+        "message",
+        "timestamp",
+        "failedActivityId",
+        "failedActivityName",
+        "interventionActivityId",
+        "interventionActivityDefId",
+        "reasonCode",
+        "guardPausedReason",
+        "guardPausedDetail",
+        "interventionRequired",
+        "interventionActivityIdFromCtx",
+        "globalBackwardCount",
+        "retryExceeded",
+        "occurredAt",
+        "exceptionContext",
+        "workMode",
+        "nextRouteDefs"
+      ]
+    },
+    {
+      "type": "flow_thinking",
+      "channel": "flow",
+      "domain": "stream",
+      "kind": "stream",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_tool_call",
+      "channel": "flow",
+      "domain": "tool",
+      "kind": "tool",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "input",
+        "llmRound",
+        "processInstId",
+        "mdContent",
+        "sessionId",
+        "activityInstId",
+        "durationMs",
+        "toolType",
+        "status",
+        "timestamp",
+        "toolName",
+        "output",
+        "displayName",
+        "summary",
+        "toolCallId",
+        "devStage",
+        "devStageLabel",
+        "devAttempt",
+        "devMaxAttempts",
+        "devLoopId"
+      ]
+    },
+    {
+      "type": "flow_tool_progress",
+      "channel": "flow",
+      "domain": "tool",
+      "kind": "tool",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "processInstId",
+        "progress",
+        "mdContent",
+        "sessionId",
+        "toolType",
+        "activityInstId",
+        "statusMessage",
+        "elapsedMs",
+        "timestamp",
+        "toolName",
+        "displayName",
+        "toolCallId",
+        "devStage",
+        "devStageLabel",
+        "devAttempt",
+        "devMaxAttempts",
+        "devLoopId"
+      ]
+    },
+    {
+      "type": "flow_tool_output",
+      "channel": "flow",
+      "domain": "tool",
+      "kind": "tool",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "streamType",
+        "processInstId",
+        "chunk",
+        "sessionId",
+        "activityInstId",
+        "timestamp",
+        "toolName",
+        "displayName",
+        "toolCallId",
+        "status",
+        "durationMs",
+        "summary",
+        "result",
+        "resultChars",
+        "resultTruncated",
+        "devStage",
+        "devStageLabel",
+        "devAttempt",
+        "devMaxAttempts",
+        "devLoopId"
+      ]
+    },
+    {
+      "type": "cli_command",
+      "channel": "flow",
+      "domain": "tool",
+      "kind": "tool",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "phase",
+        "toolCallId",
+        "toolName",
+        "command",
+        "cwd",
+        "risk",
+        "needsConfirm",
+        "status",
+        "exitCode",
+        "durationMs",
+        "outputTail",
+        "timestamp",
+        "llmRound",
+        "sessionId",
+        "activityInstId"
+      ]
+    },
+    {
+      "type": "skill_match",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "skill_result",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "skill_orchestrate",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "skill_execution_plan",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "skill_progress",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": [
+        "progressType",
+        "messageId",
+        "direction",
+        "messageType",
+        "fromAgentId",
+        "toAgentId",
+        "targetNodeId",
+        "sceneGroupId",
+        "conversationId",
+        "status",
+        "error"
+      ]
+    },
+    {
+      "type": "config_result",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "config_updated",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "tool_result",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "tool",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "scene_switch",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "harness_plan",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "harness_step",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "harness_close_loop",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "harness_interrupt",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "harness_resume",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "activity",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "a2a_record",
+      "channel": "conv",
+      "domain": "agent",
+      "kind": "agent",
+      "quadrant": "A2A",
+      "ack": "NONE",
+      "payloadKeys": [
+        "messageId",
+        "type",
+        "topic",
+        "fromAgentId",
+        "toAgentId",
+        "messageType",
+        "conversationId",
+        "sceneGroupId",
+        "content",
+        "timestamp",
+        "contextId"
+      ]
+    },
+    {
+      "type": "a2a_message",
+      "channel": "conv",
+      "domain": "agent",
+      "kind": "agent",
+      "quadrant": "A2A",
+      "ack": "NONE",
+      "payloadKeys": [
+        "messageId",
+        "direction",
+        "messageType",
+        "fromAgentId",
+        "toAgentId",
+        "targetNodeId",
+        "sceneGroupId",
+        "conversationId",
+        "status",
+        "error"
+      ]
+    },
+    {
+      "type": "a2a_failed",
+      "channel": "conv",
+      "domain": "agent",
+      "kind": "agent",
+      "quadrant": "A2A",
+      "ack": "NONE",
+      "payloadKeys": [
+        "messageId",
+        "direction",
+        "messageType",
+        "fromAgentId",
+        "toAgentId",
+        "targetNodeId",
+        "sceneGroupId",
+        "conversationId",
+        "status",
+        "error"
+      ]
+    },
+    {
+      "type": "collab_request",
+      "channel": "conv",
+      "domain": "agent",
+      "kind": "agent",
+      "quadrant": "P2P",
+      "ack": "NONE",
+      "payloadKeys": [
+        "convId",
+        "userIds",
+        "role",
+        "operator",
+        "delegate",
+        "eventType",
+        "type",
+        "userId",
+        "msgSeq",
+        "evtTs",
+        "title"
+      ]
+    },
+    {
+      "type": "im_shell_update",
+      "channel": "conv",
+      "domain": "collab",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "agent_message",
+      "channel": "conv",
+      "domain": "agent",
+      "kind": "agent",
+      "quadrant": "A2A",
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "capability_gap",
+      "channel": "flow",
+      "domain": "skill",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "tool_authorization_required",
+      "channel": "flow",
+      "domain": "human",
+      "kind": "human",
+      "quadrant": "A2P",
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "docview_render",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "artifact",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "doc_command",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "tool_command",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "annotation_change",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "context_attachment",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "attachment_analysis",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "field_suggestion",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "file_progress",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "file_change",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_designer_render",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "artifact",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_designer_switch",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "bpm_process_refresh",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "flow_property_suggest",
+      "channel": "flow",
+      "domain": "docctx",
+      "kind": "artifact",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "scene_event",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "sg_message",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "agent",
+      "quadrant": "A2A",
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.todo.created",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.todo.updated",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.todo.completed",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.todo.relay.received",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.todo.relay.completed",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.todo.relay.complete-back",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.todo.delegated.remote",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.collaboration.updated",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "workbench.collaboration.assigned",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    },
+    {
+      "type": "process_def_updated",
+      "channel": "wb",
+      "domain": "wb",
+      "kind": "notice",
+      "quadrant": null,
+      "ack": "NONE",
+      "payloadKeys": []
+    }
+  ],
+  "observedOnly": [],
+  "notObserved": [
+    "error",
+    "infrastructure_check",
+    "infrastructure_repaired",
+    "tool_call",
+    "flow_plan",
+    "flow_completed",
+    "flow_failed",
+    "flow_resumed",
+    "flow_terminated",
+    "flow_heartbeat",
+    "flow_artifact",
+    "flow_result_table",
+    "phase_paused",
+    "phase_rolled_back",
+    "phase_snapshot",
+    "human_auto_passed",
+    "human_gate_invalidated",
+    "guard_escalation",
+    "flow_thinking",
+    "cli_command",
+    "skill_match",
+    "skill_result",
+    "skill_orchestrate",
+    "skill_execution_plan",
+    "skill_progress",
+    "config_result",
+    "config_updated",
+    "tool_result",
+    "scene_switch",
+    "harness_plan",
+    "harness_step",
+    "harness_close_loop",
+    "harness_interrupt",
+    "harness_resume",
+    "a2a_record",
+    "a2a_message",
+    "a2a_failed",
+    "collab_request",
+    "im_shell_update",
+    "agent_message",
+    "docview_render",
+    "doc_command",
+    "tool_command",
+    "annotation_change",
+    "context_attachment",
+    "attachment_analysis",
+    "field_suggestion",
+    "file_progress",
+    "file_change",
+    "flow_designer_render",
+    "flow_designer_switch",
+    "bpm_process_refresh",
+    "flow_property_suggest",
+    "scene_event",
+    "sg_message",
+    "workbench.todo.created",
+    "workbench.todo.updated",
+    "workbench.todo.completed",
+    "workbench.todo.relay.received",
+    "workbench.todo.relay.completed",
+    "workbench.todo.relay.complete-back",
+    "workbench.todo.delegated.remote",
+    "workbench.collaboration.updated",
+    "workbench.collaboration.assigned",
+    "process_def_updated"
+  ],
+  "unobservedPayloadKeysKept": {
+    "flow_resumed": [
+      "processInstId",
+      "activityId",
+      "activityInstId",
+      "action",
+      "message",
+      "timestamp"
+    ],
+    "phase_started": [
+      "fromPhaseId",
+      "toPhaseId",
+      "attempt"
+    ],
+    "phase_advanced": [
+      "processInstId",
+      "phaseId",
+      "fromPhaseId",
+      "toPhaseId",
+      "displayName",
+      "classification",
+      "order",
+      "attempt",
+      "timestamp"
+    ],
+    "phase_rolled_back": [
+      "processInstId",
+      "phaseId",
+      "fromPhaseId",
+      "toPhaseId",
+      "displayName",
+      "classification",
+      "order",
+      "attempt",
+      "timestamp"
+    ],
+    "phase_snapshot": [
+      "devLoopId",
+      "phaseId",
+      "fromPhaseId",
+      "toPhaseId",
+      "displayName",
+      "classification",
+      "order",
+      "attempt",
+      "maxAttempts",
+      "evidence",
+      "snapshot",
+      "timestamp"
+    ],
+    "flow_tool_call": [
+      "summary",
+      "toolCallId",
+      "devStage",
+      "devStageLabel",
+      "devAttempt",
+      "devMaxAttempts",
+      "devLoopId"
+    ],
+    "flow_tool_progress": [
+      "displayName",
+      "toolCallId",
+      "devStage",
+      "devStageLabel",
+      "devAttempt",
+      "devMaxAttempts",
+      "devLoopId"
+    ],
+    "flow_tool_output": [
+      "displayName",
+      "devStage",
+      "devStageLabel",
+      "devAttempt",
+      "devMaxAttempts",
+      "devLoopId"
+    ]
+  },
+  "unreferencedPayloadKeys": {
+    "phase_started": [
+      "startActivityId",
+      "autoAdvance",
+      "fromPhaseId"
+    ],
+    "phase_advanced": [
+      "fromPhaseId"
+    ],
+    "phase_closed": [
+      "phaseName",
+      "totalActivities",
+      "completedActivities",
+      "incompleteActivities",
+      "allClosed",
+      "incompleteActivityList",
+      "elapsedMs"
+    ],
+    "phase_rolled_back": [
+      "fromPhaseId"
+    ],
+    "phase_snapshot": [
+      "fromPhaseId",
+      "maxAttempts"
+    ],
+    "human_confirm": [
+      "formFields",
+      "requiredFields",
+      "approvalLevel",
+      "approvalTimeout"
+    ],
+    "guard_escalation": [
+      "interventionRequired",
+      "interventionActivityIdFromCtx",
+      "retryExceeded",
+      "occurredAt",
+      "exceptionContext",
+      "nextRouteDefs"
+    ],
+    "flow_tool_call": [
+      "llmRound",
+      "devMaxAttempts"
+    ],
+    "flow_tool_progress": [
+      "elapsedMs",
+      "devMaxAttempts"
+    ],
+    "flow_tool_output": [
+      "devMaxAttempts"
+    ],
+    "cli_command": [
+      "outputTail",
+      "llmRound"
+    ],
+    "collab_request": [
+      "msgSeq",
+      "evtTs"
+    ]
+  }
+}
