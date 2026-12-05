@@ -274,7 +274,7 @@ public class SambaUtil {
 ////
 //		//String filePath = "192.168.1.20/root/2013/05/29/4月份研发计划.xlsx";
 //
-//		File file  = getSmbFile("192.168.0.8/root/test.txt","administrator","dfky116114");
+//		File file  = getSmbFile("192.168.0.8/root/test.txt","administrator","***");
 //		System.out.println(file.getAbsolutePath());
 //
 ////		File file2  = getSmbFile(filep);

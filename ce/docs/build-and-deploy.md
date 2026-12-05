@@ -165,36 +165,33 @@ gpg: signing failed: No secret key
 
 ## 6. 双远端推送
 
-当前远端：
+当前远端（2026-12-05 完成）：
 
 ```text
-origin  https://gitee.com/ooderCN/studio.git   # 可用，ce/5.1 已推送
+origin  https://gitee.com/ooderCN/studio.git              # Gitee 主仓
+github  https://github.com/oodercn/studio.git             # 私有商业仓（merge-to-main / ce/5.1）
+ce      https://github.com/oodercn/ooder-chatnext-ce.git  # 公开 CE 独立仓（main）
 ```
 
-GitHub 现状（实测）：
+实测结果：
 
-```text
-git ls-remote https://github.com/oodercn/studio.git
-  -> OpenSSL SSL_read: Connection was reset (errno 10054)
-git ls-remote https://github.com/oodercn/ooder-chatnext-ce.git
-  -> Failed to connect to github.com port 443: Timed out
-```
+| 目标 | 结果 | 说明 |
+|---|---|---|
+| CE 独立仓 | ✅ 已推送 | `main`，初始 commit `c2a2e0c`；25 模块源码 + CE 资产，已通过 `mvn -B -f pom.xml test` |
+| 商业 studio | ✅ 已推送 | `merge-to-main`（`085e4f77c2`）与 `ce/5.1`（`35f27f90af`）；仓库为 private |
 
-显式推送尝试同样失败：
+关键根因：本机商业 clone 为 **shallow**（`.git/shallow` 边界 `dee42236`），直接 push 报
+`remote: fatal: did not receive expected object ...`；执行 `git fetch --unshallow origin`
+（75,165 objects / 51.83 MiB）后推送成功。后续新 clone 不需要该步骤。
 
-```text
-git push https://github.com/oodercn/studio.git ce/5.1   # 退出码 128
-fatal: unable to access '...': OpenSSL SSL_read: Connection was reset, errno 10054
-```
-
-因此本轮**无法完成 GitHub 推送**。网络/仓库就绪后执行：
+显式命令：
 
 ```bash
-git remote add github https://github.com/<org>/<repo>.git
-git push -u github ce/5.1
-```
+git remote add github https://github.com/oodercn/studio.git
+git push -u github merge-to-main ce/5.1
 
-注意：CE 独立仓 `ooder-chatnext-ce` 尚未创建；不要把 `ce/5.1` 推到不存在的仓库。
+git clone https://github.com/oodercn/ooder-chatnext-ce.git
+```
 
 ## 7. 回滚与清理
 

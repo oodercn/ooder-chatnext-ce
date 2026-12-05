@@ -234,15 +234,15 @@ mvn -B -Dmaven.repo.local=.m2-fresh -f ce/smoke/consumer/pom.xml exec:java
       <tr><td>Central 发布</td><td class="ok">PUBLISHED</td><td><code>repo1</code> 110/110</td></tr>
       <tr><td>独立消费</td><td class="ok">SMOKE_OK</td><td>空仓库 9 jar，编译 + 运行</td></tr>
       <tr><td>ChatNext 切换</td><td class="ok">clean compile + install</td><td>53 POM / 96 处 → <code>5.1.0-ce</code></td></tr>
-      <tr><td>GitHub 镜像</td><td class="bad">未推送</td><td>无 <code>github</code> remote，443 超时 / 重置；仅 Gitee</td></tr>
+      <tr><td>GitHub 双仓</td><td class="ok">已推送</td><td><a href="https://github.com/oodercn/ooder-chatnext-ce">oodercn/ooder-chatnext-ce</a> <code>main</code>；商业 <code>studio</code> 私有仓 <code>merge-to-main</code> / <code>ce/5.1</code></td></tr>
     </tbody>
   </table>
 
   <h3>5.1 真实断点</h3>
   <ul>
     <li><strong>UI 回归未在切换后重跑</strong>：编译、安装、依赖树通过；截图是切换前的 ChatNext 5.1 回归证据。</li>
-    <li><strong>GitHub 未推送</strong>：当前以 Gitee <code>origin</code> 与 Central 为准。</li>
-    <li><strong>CE 仓 / npm 包未创建</strong>：Maven 坐标已发布，不等于前端 npm 包或独立 CE 仓已交付。</li>
+    <li><strong>GitHub 推送</strong>：CE 独立仓与商业私有仓均已推送；原失败根因是本地 clone 为 shallow，已通过 <code>git fetch --unshallow origin</code> 解除。</li>
+    <li><strong>npm 包未发布</strong>：Maven 坐标已发布，不等于前端 npm 包已交付。</li>
     <li><strong>八步运行时未执行</strong>：<code>ce-agent</code> / <code>ollama</code> 未就绪，<code>endpoints.json</code> 为空。</li>
     <li><strong>非 CE 平台模块保持 5.0.0</strong>：未发布 <code>5.1.0-ce</code> 坐标，这是有意边界，不是遗漏。</li>
   </ul>
@@ -282,7 +282,7 @@ mvn -o -B -pl ooder-pro -am dependency:tree -Dverbose</code></pre>
   <details><summary>为什么新增 <code>sdk-host-vfs-adapter</code>？</summary><p>CE 的 <code>agent-sdk-core</code> 剔除了 <code>net.ooder.sdk.service.storage.vfs</code> 三件套，而闭源 <code>scene-engine</code> 仍在用。适配模块以相同 FQN 提供三个类，避免把 5.0.1 的 <code>agent-sdk-core</code> 拉回 classpath 造成版本混用。</p></details>
   <details><summary>会不会出现同号不同内容？</summary><p>不会。CE 用 <code>5.1.0-ce</code> 隔离后缀；商业非 CE 平台模块保持 <code>5.0.0</code>，<code>scene-engine</code> 保持 <code>5.0.1</code>。依赖树已核对，ChatNext 侧 CE 构件全部是 <code>5.1.0-ce</code>。</p></details>
   <details><summary>截图是切换后的 UI 回归吗？</summary><p>不是。截图来自 2026-12-03 的 ChatNext 5.1 回归测试；2026-12-05 的切换用 clean compile、install 与依赖树验证。切换后 UI 回归尚未重跑，文中已明确标注。</p></details>
-  <details><summary>GitHub 和 CE 独立仓呢？</summary><p>GitHub 未推送：无 <code>github</code> remote，且 443 连接超时 / 重置；当前以 Gitee 与 Central 为准。CE 独立仓与前端 npm 包尚未创建。</p></details>
+  <details><summary>GitHub 和 CE 独立仓呢？</summary><p>CE 独立仓已创建并推送：<a href="https://github.com/oodercn/ooder-chatnext-ce">github.com/oodercn/ooder-chatnext-ce</a>（<code>main</code>）。商业 <code>studio</code> 私有仓已推送 <code>merge-to-main</code> 与 <code>ce/5.1</code>；原 shallow 问题已通过 <code>git fetch --unshallow</code> 解除。前端 npm 包尚未发布。</p></details>
   <details><summary>7 个“无产品消费”的构件怎么办？</summary><p>保持发布但标注定位：starter / cli / mcp 属 SDK 自助能力，testkit 属测试替身，<code>vfs-ce-fs</code> / <code>vfs-standalone</code> 属 reference only，不作为 ChatNext 运行时依赖。</p></details>
   <details><summary>许可证怎么定？</summary><p>SDK 与契约 MIT；<code>vfs-core</code> 与流程契约 Apache-2.0 + NOTICE。发布前需生成 CycloneDX SBOM 与 THIRD-PARTY-NOTICES，并处理 MySQL Connector 等 GPL 依赖。</p></details>
 </section>

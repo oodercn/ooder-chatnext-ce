@@ -345,7 +345,7 @@ public class ClusterSmbFileAdapter{
 //
 //
 //    public static void main(String[] args) {
-//	String aaa = "smb://;webmaster:1111@192.168.1.1/root";
+//	String aaa = "smb://;webmaster:***@192.168.1.1/root";
 //	aaa = aaa.substring("smb://".length());
 //	System.out.println(aaa);
 //	String authPaht = aaa.split("@")[0];

@@ -14,7 +14,7 @@
 3. **ChatNext 消费：已完成 `5.1.0-ce` 坐标切换（2026-12-05 18:56）。** 53 个业务 POM、96 处 CE 构件依赖统一指向 `5.1.0-ce`；新增宿主侧 `sdk-host-vfs-adapter`；`scene-engine` 与 `ooder-pro` 均完成 clean compile + install，依赖树中 CE 构件全部为 `5.1.0-ce`。
 4. **7 个构件无产品消费**：`agent-sdk-spring-boot-starter`、`agent-sdk-cli`、`agent-sdk-cli-starter`、`agent-sdk-mcp`、`ooder-sc-testkit`、`vfs-ce-fs`、`vfs-standalone`，属 SDK 自助/测试/参考实现定位。
 5. **外部消费与商业宿主消费均已证明。** 独立工程 `ce/smoke/consumer`（不继承任何 ooder POM）在全新空本地仓库下从 Central 下载 9 个 `net.ooder:*:5.1.0-ce` jar，`clean compile` + `exec:java` 输出 `SMOKE_OK`；ChatNext 5.1 已切换到 Central 坐标，不再是“仅源码反应堆消费”。
-6. **剩余边界：** GitHub 镜像未推送；CE 仓/npm 包未创建；八步运行时未执行；`agent-sdk-core` 的 `service/storage/vfs` 包由商业宿主适配层补齐。
+6. **剩余边界：** GitHub 双仓已推送（CE 独立仓 + 商业私有仓）；npm 包未发布；八步运行时未执行；`agent-sdk-core` 的 `service/storage/vfs` 包由商业宿主适配层补齐。
 
 ---
 
@@ -364,8 +364,8 @@ CE `agent-sdk-core` 不包含 `net.ooder.sdk.service.storage.vfs`（`VfsManager`
 
 ### 6.5 切换后残余边界
 
-- **GitHub 未推送**：无 `github` remote，且到 `github.com:443` 连接超时/重置；仅 Gitee `origin` 可用。
+- **GitHub 双仓已推送**：CE 独立仓 `https://github.com/oodercn/ooder-chatnext-ce`（`main`）；商业私有仓 `https://github.com/oodercn/studio`（`merge-to-main` / `ce/5.1`）。原推送失败根因为本地 clone 为 shallow（`.git/shallow` 边界 `dee42236`），已 `git fetch --unshallow origin` 解除。
 - **UI 回归未在切换后重跑**：编译、安装、依赖树已通过；如作为发布门禁，需补一次运行时回归。
-- **CE 仓 / npm 包未创建**：`5.1.0-ce` Maven 构件已发布，但独立 CE 仓与前端 npm 包尚未发布。
+- **npm 包未发布**：`5.1.0-ce` Maven 构件与 CE 独立仓已发布，前端 npm 包尚未发布。
 - **八步运行时未执行**：`ce-agent` / `ollama` 未就绪，`endpoints.json` 为空。
 - **非 CE 平台模块保持 5.0.0**：未发布 `5.1.0-ce` 坐标，这是有意边界，不是遗漏。
