@@ -12,7 +12,7 @@
 ce/
 ├── README.md                       本说明
 ├── pom.xml                         CE 聚合 POM（vfs-ce-fs + vfs-standalone，5.1.0-ce）
-├── DECISIONS.md                    §11 五项裁定 + 商业版共享 5.1 条款 + 新增阻塞项
+├── DECISIONS.md                    §11 五项裁定 + 商业版共享 5.1 条款 + 已知边界
 ├── docs/
 │   ├── integration-commercial-services.md  外部商业服务（BPM/ORG/Skill Center/VFS/LLM）集成说明
 │   ├── build-and-deploy.md         编译、轻量部署、Central 发布与双远端说明

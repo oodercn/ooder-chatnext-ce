@@ -1,6 +1,6 @@
 # ChatNext 5.1 CE 编译、轻量部署与发布说明
 
-> 日期：2026-12-03 · 分支：`ce/5.1` · 口径：**只写实测通过项；未执行/被阻塞项明确标注**。
+> 日期：2026-12-03 初版 · 2026-12-05 更新发布/推送状态 · 分支：`ce/5.1` · 口径：**只写实测通过项；未执行/被阻塞项明确标注**。
 
 ## 0. 当前结论
 
@@ -208,6 +208,7 @@ git clone https://github.com/oodercn/ooder-chatnext-ce.git
 - [x] `vfs-standalone.jar` 可启动，health/put/get/delete 实测
 - [x] `ce/deploy/verify.sh` 语法检查（本机 bash 为 WSL，未与 Windows 端口互通，脚本端到端未跑）
 - [ ] Docker Compose `up`（本机无 Docker）
-- [ ] Central 签名与上传（GPG/凭据阻塞）
-- [ ] GitHub 推送（网络/远端阻塞）
+- [x] Central 签名与上传（2026-12-05 完成：25 构件 / 50 组件，PUBLISHED，repo1 110/110）
+- [x] GitHub 推送（CE 独立仓 `main` + 商业 `studio` 私有仓 `merge-to-main` / `ce/5.1`）
+- [x] 独立消费冒烟（空仓库从 Central 拉取 9 jar，`SMOKE_OK`）
 - [x] Gitee `ce/5.1` 推送
