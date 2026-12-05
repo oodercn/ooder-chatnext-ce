@@ -130,7 +130,7 @@ mvn -B -f ce/smoke/consumer/pom.xml exec:java
 ## 状态（诚实口径）
 
 - ✅ 决策、白名单、门禁、许可模板、八步脚本、对外博文与真实环境截图已落分支；`ce/5.1` **分支已推送 Gitee 留证**，并已落独立仓 `https://github.com/oodercn/ooder-chatnext-ce`（未打 tag、未合并回 `main`）
-- ✅ **真实环境链路曾验证（2026-12-03，商业版宿主）**：教育外网 `jzss.bjwzjy.com:23234` 完整 VFS 环境，`ensure` 三件套 CREATED、`buildView` 500→200；详见测试报告 §4。该组商业实例截图已于 2026-12-04 移除，博文改用 CE 自证截图
+- ✅ **真实环境链路曾验证（2026-12-03，商业版宿主）**：外部测试环境（已脱敏）完整 VFS 环境，`ensure` 三件套 CREATED、`buildView` 500→200；详见测试报告 §4。该组商业实例截图已于 2026-12-04 移除，博文改用 CE 自证截图
 - ✅ **全新克隆工程复测已做**：从远端完整 clone → `clean test-compile` → 门禁/八步逐项实测并审计，抓出并修复同步门禁"可变 main 基线"假阳性；Surefire 已修为真实 JUnit 单测（6/6，离线可跑）；八步预检升级为文件+内容断言（仍非运行时）；详见测试报告 §5 与 `ce/reports/fresh/logs/`
 - ✅ **CE 镜像布局已修**：`source-subset` 的 `dest` 现真正生效，镜像产出 `drivers/tiny`（4）、`drivers/workflow`（19）、`chatnext-min`（72）；**W 隔离已于 2026-12-05 修复**——商业提交 `91e39f60e` 已迁回主线（`5ef227fc79`）并在 CE 回退（`a5028ff8d5`），镜像门禁 **FAIL=0 WARN=1 PASS=43**，P 闭包 PASS（unresolved=0）
 - ✅ **聚合构建与轻量部署已实测**：`mvn -o -B -f ce/pom.xml clean test` 12/12；`vfs-standalone.jar` 启动后 `/health` UP、PUT/GET/DELETE 实测通过；Compose 因本机无 Docker 未执行
@@ -143,7 +143,7 @@ mvn -B -f ce/smoke/consumer/pom.xml exec:java
 - ✅ **2026-12-04 上游同步与复测**：`ce/5.1@b36be4e6a`（含 Tier A 3 个提交）；镜像 copied=3172、`unresolved=0`；25 模块 `test` 236/236、`package` SUCCESS；`vfs-standalone` 真实 CRUD + CORS 通过。博文 §5 为 CE VFS 自证，§6 增加 ChatNext 5.1 实测截图（来源 2026-12-03 回归）
 - ✅ **GitHub 双仓已推送（2026-12-05）**：CE 独立仓 `https://github.com/oodercn/ooder-chatnext-ce`（`main`，25 模块源码 + CE 资产）；商业私有仓 `https://github.com/oodercn/studio`（`merge-to-main` + `ce/5.1`）。原推送失败根因为本地 clone 为 shallow，已 `git fetch --unshallow origin` 解除
 - ✅ CE 独立仓已创建；npm 包仍未发布、八步运行时验收未执行（CE 三服务未部署；`5.1.0-ce` Maven 构件已发布）
-- ✅ `BIZ-LEAK` 已在 **CE 镜像侧**处置：镜像构建应用脱敏规则后，镜像门禁 `FAIL=0`（G1 硬词归零），规则见 `ce/patches/biz-leak/scrub-rules.json`，证据见 `ce/reports/ce-sync-gate-mirror-report.json`
+- ✅ `BIZ-LEAK` 已在 **CE 镜像侧**处置：镜像构建应用脱敏规则后，镜像门禁 `FAIL=0`（G1 硬词归零）；脱敏规则保留在上游同步配置（不随独立仓发布），证据见 `ce/reports/ce-sync-gate-mirror-report.json`
 - ❌ 内部源码门禁 G1 仍 FAIL（86 处）属设计预期：商业版源码不改；同步流程必须"先建镜像、再以镜像过门禁"，不得放宽词表伪绿
 - ✅ `VERSION-DRIFT`、`COORD-COLLISION` 已处置：镜像文档统一 5.1.0；发布坐标用 `5.1.0-ce` 避开内部 `5.1.0-SNAPSHOT`（门禁 C/V 通过，内部告警保留）
 - ⚠️ `VFS-CLOSURE` 骨架就绪：`ce/vfs/vfs-ce-fs` 已落仓（仅依赖 scene-spi/slf4j-api），冒烟 6/6 PASS；八步第 5 步需真实 CE 部署后运行时验收，未验前不得发布（见 DECISIONS.md §E）

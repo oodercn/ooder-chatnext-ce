@@ -80,7 +80,7 @@
         <!-- ★ 2026-10-17（§5.38 第 0 段：收口版本旋钮）：**唯一真源**。
              全仓编译级别的唯一旋钮就是本行 —— 升级时只改它一处。
              注意：**不要**再把 maven.compiler.source / maven.compiler.target 当作旋钮
-             —— 本机 `C:\Users\Administrator\.m2\settings.xml` 默认激活 profile `jdk-1.8`
+             —— 本机 `~/.m2/settings.xml` 默认激活 profile `jdk-1.8`
              （<maven.compiler.source>1.8</maven.compiler.source>），而 settings 的 user 属性
              **优先级高于 POM 属性**：写在 properties 里的同名键会被静默覆盖成 1.8（实测）。
              真正的收口点是 pluginManagement 里 maven-compiler-plugin 的 <release>${java.version}</release>

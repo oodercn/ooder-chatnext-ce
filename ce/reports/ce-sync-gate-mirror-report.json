@@ -1,7 +1,7 @@
 {
   "tool": "ce-sync-gate",
   "branch": "ce/5.1",
-  "head": "5ae6762bcce0f43d9e0eaaf3e0ca78eb32b0a9ed",
+  "head": "c98c676994a6e3de479b265284dea402cd129e19",
   "baseRef": "1e23636d79f8c6c408be047f72a5b67d5159c2f6",
   "baseCommit": "1e23636d79f8c6c408be047f72a5b67d5159c2f6",
   "strict": false,
@@ -213,7 +213,7 @@
     {
       "level": "PASS",
       "gate": "W",
-      "msg": "分支隔离通过（改动 123 文件，均在 ce/**、_tools/ce-* 或允许的 CE 文档内）",
+      "msg": "分支隔离通过（改动 127 文件，均在 ce/**、_tools/ce-* 或允许的 CE 文档内）",
       "evidence": null
     },
     {
@@ -381,8 +381,8 @@
     },
     {
       "id": "GITHUB-UNREACHABLE",
-      "severity": "blocked",
-      "detail": "GitHub 推送未完成：仓库只有 gitee origin，无 github remote；实测 github.com:443 连接超时/重置（ls-remote 三个仓库均失败）。CE 独立仓 ooder-chatnext-ce 尚未创建；网络与远端就绪后 git remote add github <url> && git push -u github ce/5.1。"
+      "severity": "resolved",
+      "detail": "GitHub 双仓已推送（2026-12-05）：CE 独立仓 https://github.com/oodercn/ooder-chatnext-ce（main，初始 commit c2a2e0c）；商业私有仓 https://github.com/oodercn/studio（merge-to-main 085e4f77c2 / ce/5.1 35f27f90af）。原推送失败根因为本地 clone 为 shallow（.git/shallow 边界 dee42236），已 git fetch --unshallow origin（75165 objects / 51.83 MiB）解除。"
     }
   ]
 }

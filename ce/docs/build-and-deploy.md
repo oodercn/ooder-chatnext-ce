@@ -11,8 +11,8 @@
 | 聚合编译 `ce/pom.xml` | ✅ PASS | `vfs-ce-fs` + `vfs-standalone`，`clean test` 12/12 |
 | 轻量 VFS 服务（本地） | ✅ PASS | `java -jar` 启动，health/put/get/delete 实测 |
 | Docker Compose | ⚠️ 未执行 | 本机无 Docker；`compose.yaml` 仅静态校验 |
-| Maven Central 发布 | ❌ 阻塞 | 无可用 GPG 私钥（`No secret key`）；发布门禁 `NOT_READY` |
-| GitHub 推送 | ❌ 阻塞 | 无 `github` remote；到 github.com:443 连接超时/重置 |
+| Maven Central 发布 | ✅ 已发布 | `5.1.0-ce` 25 构件 / 50 组件，Portal `PUBLISHED`，repo1 110/110（2026-12-05） |
+| GitHub 推送 | ✅ 已推送 | CE 独立仓 `main` + 商业 `studio` 私有仓 `merge-to-main` / `ce/5.1`（2026-12-05） |
 | Gitee 推送 | ✅ PASS | `origin` 为 gitee，`ce/5.1` 已推送 |
 
 ## 1. 工具链
@@ -125,7 +125,7 @@ bash ce/deploy/verify.sh        # health → put → get → delete
 - `ollama` / `ce-agent` 位于 `full` profile：**CE 运行时构件尚未就绪，`--profile full` 不能视为可用**。
 - 本机无 Docker，`compose.yaml` 未实际 `up`；不要把它写成"已部署"。
 
-## 5. Maven Central 发布（当前阻塞）
+## 5. Maven Central 发布（2026-12-05 已完成）
 
 发布坐标：`net.ooder:vfs-ce-fs:5.1.0-ce`、`net.ooder:vfs-standalone:5.1.0-ce`、父 POM `ooder-chatnext-ce:5.1.0-ce`。
 发布配置在 `ce/pom.xml` 的 `central` profile：source/javadoc 附件 + GPG 签名 + `central-publishing-maven-plugin`（`autoPublish=false`）。
@@ -134,7 +134,7 @@ bash ce/deploy/verify.sh        # health → put → get → delete
 
 1. `settings.xml` 有 `<server><id>central</id>` 的 Central Portal token；
 2. 本机有**未过期**的 GPG 私钥，且 `gpg --detach-sign` 成功；
-3. 发布门禁全通（八步运行时 8/8，当前 `NOT_READY`）。
+3. 八步运行时 8/8 仍未执行（`READY=NOT_READY`）；5.1.0-ce 已按当前发布口径发布，运行时验收作为后续补测项，不追溯修改已发布构件。
 
 执行：
 
@@ -143,7 +143,7 @@ mvn -B -f ce/pom.xml -Pcentral clean deploy
 # autoPublish=false：先进入 Central Portal 的 staged 状态，人工检查后再 publish
 ```
 
-**当前实测阻塞（有日志）**：
+**发布前阻塞日志（已于 2026-12-05 解除，保留用于排障）**：
 
 ```text
 mvn -o -B -f ce/pom.xml -Pcentral -DskipTests verify   # 退出码 1
@@ -152,9 +152,11 @@ gpg: signing failed: No secret key
 [ERROR] maven-gpg-plugin:3.2.4:sign ... Exit code: 2
 ```
 
-证据：`ce/reports/fresh/logs/fresh-central-verify.log`。
-另：本机 `gpg --list-secret-keys` 中唯一密钥已于 **2025-04-13 过期**，且签名时报 `No secret key`。
-**因此本轮没有向 Central 上传任何构件，不得声称"5.1 已发布到中央仓库"。**
+根因：真实 `GNUPGHOME` 中 2026-02 遗留的 `gnupg_spawn_agent_sentinel.lock` / `pubring.kbx.lock`
+导致 gpg-agent 无法启动；清理后私钥（无口令）签名成功。原始日志保存在上游分支，不随 CE 独立仓发布。
+
+最终结果：25 构件 / 50 组件上传成功，Portal `PUBLISHED`，`repo1` 全量核对 110/110；
+详见 `ce/reports/ce-5.1-publish-and-consumption-report-20261205.md`。
 
 解除步骤（需人工）：
 

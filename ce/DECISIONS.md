@@ -7,7 +7,7 @@
 
 | # | 决策点 | 裁定 | 落地位置 |
 |---|---|---|---|
-| 1 | 仓库形态 | **新建独立仓 `ooder-chatnext-ce`**；本分支只做白名单、门禁、许可与验收的准备，不发布 | `ce/README.md`、`_tools/ce-sync-gate.mjs` |
+| 1 | 仓库形态 | **新建独立仓 `ooder-chatnext-ce`**（已于 2026-12-05 创建并推送 `https://github.com/oodercn/ooder-chatnext-ce`）；本分支负责白名单、门禁、许可与验收准备 | `ce/README.md`、`_tools/ce-sync-gate.mjs` |
 | 2 | 流程最小引擎 | **复用 `scene-adapter-workflow`（19 类）抽 `ooder-ce-workflow`**，裁掉 `scene-engine` 耦合（已核对当前 0 处 `net.ooder.scene.engine` import） | 白名单 `workflow-adapter` |
 | 3 | VFS 许可 | **Apache-2.0 + NOTICE**；`vfs-core` 现无 `<licenses>` 块，须在 CE 镜像中补（补丁已备） | `ce/patches/vfs-core-license.patch` |
 | 4 | `driver/small` | **暂不开源**，仅 tiny 作为 reference | 白名单未含 `driver/small` |

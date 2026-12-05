@@ -2,16 +2,18 @@
 
 > 日期：2026-12-03 · 分支：`ce/5.1` · 结论口径：**只写实测，未执行项明确标注**。
 
+> **状态更新（2026-12-05）**：本报告为 2026-12-03 的历史快照。此后已完成：Central 发布（25 构件 / 50 组件，PUBLISHED，repo1 110/110）、GitHub 双仓推送、ChatNext 5.1 切换到 `5.1.0-ce`。以下历史状态（如“未发布 / 未推送 / NOT_READY”）不再代表当前状态；当前状态见 `ce-5.1-publish-and-consumption-report-20261205.md` 与 `ce/README.md`。
+
 ## 0. 环境
 
 | 项 | 值 |
 |---|---|
 | 分支 | `ce/5.1`（从 `main@1e23636d7` 创建，`main` 未改动、未推送） |
-| JDK | Temurin 25.0.4.1（`C:\Users\wenzhang\.jdks\temurin25\jdk-25.0.4.1+1`） |
+| JDK | Temurin 25.0.4.1（`Temurin 25.0.4.1`） |
 | Maven | 3.9.16（离线 `-o`） |
 | Node | v20.19.4 |
 | 镜像产物 | `.agent-dev/ce-mirror/`（本地 exclude 忽略，不入库） |
-| 真实环境 | 教育外网 `jzss.bjwzjy.com:23234`（完整 VFS + MySQL），Playwright 浏览器取证；验证对象为同源修复后的商业版宿主，非 CE 发行包 |
+| 真实环境 | 教育外网 `外部测试环境（已脱敏）`（完整 VFS + MySQL），Playwright 浏览器取证；验证对象为同源修复后的商业版宿主，非 CE 发行包 |
 
 ## 1. 测试结果总表
 
@@ -70,7 +72,7 @@
 
 | 项 | 实测值 |
 |---|---|
-| 实例 | `http://jzss.bjwzjy.com:23234`（完整 VFS + MySQL）；部署通道 SSH `23233` |
+| 实例 | `http://外部测试环境（已脱敏）`（完整 VFS + MySQL）；部署通道 SSH `23233` |
 | 登录 | 入口为根路径 `/`；`/login.html` 在该实例不存在（404）；账号 `user1/123456` |
 | 取证 | Playwright 驱动浏览器，接口回读 + 逐屏截图 |
 
